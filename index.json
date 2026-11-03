@@ -220,7 +220,7 @@
     {
       "id": "table_analysis",
       "name": "Tabellenanalyse & Statistik",
-      "description": "Analysiert angehängte Excel-, CSV- und PDF-Dateien in Open WebUI, erstellt Profiling, Pivot-/Zeitraumanalysen und wendet statistische Methoden auf Tabellendaten an.",
+      "description": "Analysiert angehängte Excel-, CSV- und PDF-Dateien in EU-Prompt, erstellt Profiling, Pivot-/Zeitraumanalysen und wendet statistische Methoden auf Tabellendaten an.",
       "version": "0.1.1",
       "requirements": "pandas,numpy,scipy,openpyxl,pdfplumber",
       "format": "primeline-native"
@@ -228,7 +228,7 @@
     {
       "id": "tanss_read",
       "name": "TANSS Read-Only API",
-      "description": "Read-only OpenWebUI tool for TANSS — tickets, companies, employees, supports, search, plus a generic GET/query passthrough covering the whole readable TANSS API.",
+      "description": "Read-only EU-Prompt tool for TANSS — tickets, companies, employees, supports, search, plus a generic GET/query passthrough covering the whole readable TANSS API.",
       "version": "0.2.1",
       "requirements": "requests",
       "format": "primeline-native"

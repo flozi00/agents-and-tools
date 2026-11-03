@@ -253,7 +253,7 @@ Purpose: Provide LLM-callable tools for d.velop d.3 / d.velop documents:
 """
 title: e-Vergabe Tenders
 description: Search, read, and download public procurement tenders from the e-Vergabe marketplace (evergabe-online.de) — listing, tender announcements, and all attached tender documents. Login-free.
-author: primeLine Solutions GmbH
+author: partimus GmbH
 version: 1.2.0
 requirements: requests
 """

@@ -3,7 +3,7 @@
   "author": "OpenAI",
   "author_url": "https://openai.com",
   "git_url": "https://gitlab.opencode.de/kommi/adapter/tabellen-analyse",
-  "description": "Analysiert angehängte Excel-, CSV- und PDF-Dateien in Open WebUI, erstellt Profiling, Pivot-/Zeitraumanalysen und wendet statistische Methoden auf Tabellendaten an.",
+  "description": "Analysiert angehängte Excel-, CSV- und PDF-Dateien in EU-Prompt, erstellt Profiling, Pivot-/Zeitraumanalysen und wendet statistische Methoden auf Tabellendaten an.",
   "required_open_webui_version": "0.1.0",
   "requirements": "pandas,numpy,scipy,openpyxl,pdfplumber",
   "version": "0.1.1",
