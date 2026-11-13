@@ -288,6 +288,32 @@ test('index refuses non-portable, unnamed or mismatched apps and unknown app dep
 	assert.throws(() => generateIndex(root), /unknown hub app/);
 });
 
+test('index lists the skill libraries an assistant brings and refuses other addresses', (t) => {
+	const assistant = (skill_libraries) =>
+		JSON.stringify({
+			id: 'anwalt',
+			name: 'Anwalt',
+			description: 'Helper',
+			version: '1',
+			system_prompt: 'Help',
+			skill_libraries
+		});
+	const root = fixture(t);
+	write(root, 'assistants/anwalt/assistant.json', assistant(['https://github.com/acme/skills']));
+	assert.deepEqual(generateIndex(root).assistants[0].skill_libraries, [
+		'https://github.com/acme/skills'
+	]);
+	for (const libraries of [
+		'https://github.com/acme/skills',
+		['https://gitlab.com/acme/skills'],
+		['https://github.com/acme/skills', 'https://github.com/acme/skills']
+	]) {
+		const refused = fixture(t);
+		write(refused, 'assistants/anwalt/assistant.json', assistant(libraries));
+		assert.throws(() => generateIndex(refused), /skill/);
+	}
+});
+
 test('add_app turns an exported app into a portable catalog entry', (t) => {
 	const root = fixture(t);
 	const exported = {

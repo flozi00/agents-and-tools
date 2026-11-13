@@ -81,7 +81,12 @@ changes also require the matching EU-Prompt execution image.
 
 Optional keys: `profile_image_url` (https URL or data URI), `capabilities`,
 `builtin_tools` (category toggles, e.g. `{ "web": true }`), `apps` (hub app ids;
-each is created as a new app when the assistant is first installed).
+each is created as a new app when the assistant is first installed),
+`skill_libraries` (public GitHub repository addresses,
+`https://github.com/<owner>/<repo>[/tree/<ref>[/<path>]]`). An administrator's
+install adds each library the installation does not have yet (its import runs
+in the background) and keeps the assistant's skill search to these libraries;
+a private copy of the template links only libraries that are already there.
 
 Every assistant needs a nonempty text `description`. Keep it short and actionable:
 “Responsible for … Use when … Not for …” (German: “Zuständig für … Nutzen bei …
@@ -95,7 +100,8 @@ Portability rules — assistants must work on every installation, so a template
 **never** contains: a base model (chosen at install time), access grants,
 knowledge bases, or references to tool servers / MCP connections. `tools` may
 only list tool ids from this hub; they are installed as dependencies. `apps` may
-only list app ids from this hub.
+only list app ids from this hub. `skill_libraries` may only name public GitHub
+repositories.
 
 ## Apps
 

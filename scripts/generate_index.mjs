@@ -96,6 +96,8 @@ export const APP_LOCAL_KEYS = [
 	'source_project_name'
 ];
 export const APP_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
+// A skill library an assistant brings: the installation validates it fully before importing.
+const GITHUB_REPOSITORY = /^https:\/\/github\.com\/[A-Za-z0-9-]+\/[A-Za-z0-9._-]+(\/tree\/\S+)?$/;
 export function readApp(root, id) {
 	if (!APP_ID.test(id)) throw new Error(`app id "${id}" must be lowercase kebab-case`);
 	const path = join(root, 'apps', id, 'app.json');
@@ -162,6 +164,16 @@ export function generateIndex(root = HUB) {
 		for (const dependency of appDependencies)
 			if (!knownApps.has(dependency))
 				throw new Error(`assistants/${id}: references unknown hub app "${dependency}"`);
+		const libraries = Object.hasOwn(template, 'skill_libraries') ? template.skill_libraries : [];
+		if (!Array.isArray(libraries))
+			throw new Error(`assistants/${id}: skill_libraries must be an array`);
+		for (const library of libraries)
+			if (typeof library !== 'string' || !GITHUB_REPOSITORY.test(library))
+				throw new Error(
+					`assistants/${id}: skill library "${library}" is not a public GitHub repository address`
+				);
+		if (new Set(libraries).size !== libraries.length)
+			throw new Error(`assistants/${id}: skill_libraries lists a library twice`);
 		const entry = {
 			id,
 			name: template.name,
@@ -170,6 +182,7 @@ export function generateIndex(root = HUB) {
 			tools: dependencies
 		};
 		if (appDependencies.length > 0) entry.apps = appDependencies;
+		if (libraries.length > 0) entry.skill_libraries = libraries;
 		if (truthy(template.profile_image_url)) entry.profile_image_url = template.profile_image_url;
 		return entry;
 	});

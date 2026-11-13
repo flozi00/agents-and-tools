@@ -47,6 +47,19 @@
       ]
     },
     {
+      "id": "herr-anwalt",
+      "name": "Herr Anwalt (ohne Gewähr)",
+      "description": "Zuständig für Fragen, Prüfungen und Entwürfe im deutschen Recht mit der Skill-Bibliothek „Claude für deutsches Recht“ und geladenen Normtexten. Nutzen zum Einordnen eines Falls, Prüfen von Verträgen, Bescheiden und Schreiben und Entwerfen von Antworten. Nicht für verbindliche Rechtsberatung, Vertretung oder Fristenkontrolle im Einzelfall.",
+      "version": "1.0.0",
+      "tools": [
+        "gesetze_im_internet",
+        "openlegaldata"
+      ],
+      "skill_libraries": [
+        "https://github.com/Klotzkette/claude-fuer-deutsches-recht"
+      ]
+    },
+    {
       "id": "it-sicherheit-vergabe",
       "name": "IT-Sicherheit & Vergabe",
       "description": "Zuständig für den Abgleich von IT-Sicherheitsanforderungen mit BSI-Katalogen. Nutzen für Ausschreibungen und zitierfähige Control-Referenzen. Nicht für Vergabeentscheidungen oder Rechtsberatung.",
