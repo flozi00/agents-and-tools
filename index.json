@@ -253,6 +253,20 @@
       "version": "0.1.1",
       "requirements": "requests",
       "format": "primeline-native"
+    },
+    {
+      "id": "zammad_read",
+      "name": "Zammad Read-Only API",
+      "description": "Read-only EU-Prompt tool for Zammad — search and read tickets, articles, tags, time accounting, users, groups, states, priorities and organizations.",
+      "version": "0.1.0",
+      "requirements": "requests"
+    },
+    {
+      "id": "zammad_write",
+      "name": "Zammad Write API",
+      "description": "Write tool for Zammad — create and update tickets, add articles, tags and time accounting entries, and maintain users and organizations.",
+      "version": "0.1.0",
+      "requirements": "requests"
     }
   ],
   "apps": [

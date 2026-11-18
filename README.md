@@ -32,7 +32,7 @@ existing access checks, valves and private execution VM.
 ## Tools
 
 `tool_id` must be a lowercase Python identifier (letters, digits, underscores).
-All 18 bundled tools use compiled native implementations. Their
+18 bundled tools use compiled native implementations. Their
 `tool.json` has exactly three fields:
 
 ```json
@@ -45,6 +45,9 @@ index marks these entries with `format: "primeline-native"`. Native entries
 require an installation that supports this format. Unknown implementations,
 fields or format versions are refused; the manifest cannot select an
 executable or grant access.
+
+`zammad_read` and `zammad_write` ship as Python catalog tools (`tool.py` only),
+so an installation can add them without a matching execution image.
 
 Existing external Python catalogs and saved Python tools remain supported.
 Their `tool.py` starts with a frontmatter docstring followed by a `class Tools`.
