@@ -120,6 +120,8 @@ Fünf aufeinander abgestimmte Assistenten bilden den Aufbau eines Wissensassiste
 
 Die Vorlagen enthalten bewusst keine Wissensbasis, kein Basismodell und keine Zugriffsrechte: Diese Entscheidungen trifft die Installation. `wissensassistent-ingestion`, `wissensassistent-abnahmetest` und `wissensassistent-flywheel` bringen `table_analysis` für angehängte Bestands-, Prüf- und Frageprotokolle mit.
 
+Die App `wissens-flywheel` ist der Ort für den Regelkreis: Fragen, Lücken, Maßnahmen und Freigaben als Board, mit Kennzahlen und einem wöchentlichen Durchlauf. Sie ist unabhängig von den Assistenten installierbar.
+
 ## Apps
 
 An app is a ready-made EU-Prompt app (record types, views, dashboard,

@@ -1,0 +1,693 @@
+{
+	"id": "wissens-flywheel",
+	"name": "Wissens-Flywheel",
+	"description": "Macht aus echten Fragen eine bessere Wissensbasis: Das Anfrageprotokoll wird zu gebündelten Lücken, jede Lücke zu genau einer Maßnahme auf genau einem Weg (Inhalt oder Regel), und nichts geht ohne namentliche Freigabe live.",
+	"category": "Knowledge",
+	"schema_version": 1,
+	"tags": ["Wissensassistent", "Wissensmanagement", "Human in the Loop", "AI-ready"],
+	"features": [
+		"Fragen aus dem Anfrageprotokoll erfassen und einordnen: beantwortet, schwach beantwortet, nicht beantwortet, außerhalb des Auftrags",
+		"Lücken nach Absicht bündeln, mit Häufigkeit, Ursache und Priorität",
+		"Genau ein Weg je Maßnahme: Inhalt (Ingestion) oder Regel (Prompt)",
+		"Freigabe durch eine benannte Person, mit Datum und Nachweis am Datensatz",
+		"Kennzahlen: offene Lücken, Lücken ohne Maßnahme, Freigaben, nicht beantwortete Fragen",
+		"Verteilung nach Ursache, Priorität und Fragekategorie",
+		"Wöchentlicher Durchlauf als Automatisierung mit Entscheidungsfragen"
+	],
+	"outcomes": [
+		"Eine Frage aus dem Kanal wird zu einer Lücke mit Ursache und Häufigkeit — nicht zu einer Vermutung",
+		"Jede Lücke hat genau eine Maßnahme und eine verantwortliche Person",
+		"Nichts geht ohne namentliche Freigabe live; wer freigegeben hat, steht am Datensatz",
+		"Der nächste Durchlauf misst dieselben Prüffragen und zeigt, ob es besser wurde"
+	],
+	"project": {
+		"name": "Wissens-Flywheel: Fragen, Lücken, Freigaben",
+		"description": "Der Regelkreis für eine Wissensbasis: echte Fragen einordnen, Lücken bündeln, je Lücke eine Maßnahme auf genau einem Weg, Freigabe durch einen Menschen. Der Assistent bereitet vor, entschieden wird im Board.",
+		"meta": {
+			"app_builder": {
+				"enabled": true,
+				"title": "Wissens-Flywheel",
+				"summary": "Vom Anfrageprotokoll zur freigegebenen Verbesserung: Fragen einordnen, Lücken bündeln, eine Maßnahme je Lücke, Freigabe durch einen Menschen.",
+				"primary_view_key": "luecken-board",
+				"view_keys": [
+					"luecken-board",
+					"luecken",
+					"fragen",
+					"massnahmen",
+					"quellen",
+					"luecke-erfassen",
+					"massnahme-planen"
+				],
+				"navigation_groups": [
+					{
+						"label": "Lücken",
+						"view_keys": ["luecken-board", "luecken", "luecke-erfassen"]
+					},
+					{
+						"label": "Fragen",
+						"view_keys": ["fragen"]
+					},
+					{
+						"label": "Maßnahmen",
+						"view_keys": ["massnahmen", "massnahme-planen"]
+					},
+					{
+						"label": "Quellen",
+						"view_keys": ["quellen"]
+					}
+				],
+				"accent": "blue",
+				"home_mode": "dashboard",
+				"allow_submissions": false,
+				"dashboard_metrics": [
+					{
+						"id": "luecken-offen",
+						"label": "Offene Lücken",
+						"aggregate": "count",
+						"record_type_key": "luecke",
+						"conditions": [{ "field": "status", "operator": "not_equals", "value": "Erledigt" }]
+					},
+					{
+						"id": "luecken-ohne-massnahme",
+						"label": "Lücken ohne Maßnahme",
+						"aggregate": "count",
+						"record_type_key": "luecke",
+						"conditions": [{ "field": "status", "operator": "equals", "value": "Neu" }]
+					},
+					{
+						"id": "zur-freigabe",
+						"label": "Warten auf Freigabe",
+						"aggregate": "count",
+						"record_type_key": "massnahme",
+						"conditions": [{ "field": "status", "operator": "equals", "value": "Zur Freigabe" }]
+					},
+					{
+						"id": "freigegeben",
+						"label": "Freigegeben",
+						"aggregate": "count",
+						"record_type_key": "luecke",
+						"conditions": [{ "field": "status", "operator": "equals", "value": "Freigegeben" }]
+					},
+					{
+						"id": "fragen-nicht-beantwortet",
+						"label": "Fragen ohne Antwort",
+						"aggregate": "count",
+						"record_type_key": "frage",
+						"conditions": [
+							{ "field": "value:kategorie", "operator": "equals", "value": "Nicht beantwortet" }
+						]
+					}
+				],
+				"dashboard_charts": [
+					{
+						"id": "luecken-ursache",
+						"label": "Lücken nach Ursache",
+						"type": "bar",
+						"aggregate": "count",
+						"record_type_key": "luecke",
+						"group_by": ["value:ursache"],
+						"limit": 8
+					},
+					{
+						"id": "luecken-prioritaet",
+						"label": "Lücken nach Priorität",
+						"type": "bar",
+						"aggregate": "count",
+						"record_type_key": "luecke",
+						"group_by": ["value:prioritaet"],
+						"limit": 4
+					},
+					{
+						"id": "fragen-kategorie",
+						"label": "Fragen nach Einordnung",
+						"type": "bar",
+						"aggregate": "count",
+						"record_type_key": "frage",
+						"group_by": ["value:kategorie"],
+						"limit": 6
+					}
+				],
+				"dashboard_filters": [
+					{
+						"id": "prioritaet",
+						"label": "Priorität",
+						"field": "value:prioritaet",
+						"operator": "equals",
+						"options": ["Hoch", "Mittel", "Niedrig"]
+					}
+				],
+				"dashboard_notes": [
+					{
+						"id": "zwei-wege",
+						"title": "Zwei Wege zurück",
+						"body": "Jede Maßnahme geht in genau einen Weg: Inhalt (neuer oder präzisierter Abschnitt, neue Fassung — das ist die Ingestion) oder Regel (Antwortregel, Rückfrage, Übergabe — das ist der Prompt). Beides zugleich ist meistens falsch, weil danach niemand mehr weiß, was gewirkt hat.",
+						"style": "info"
+					},
+					{
+						"id": "mensch-entscheidet",
+						"title": "Der Mensch entscheidet",
+						"body": "Nichts geht ohne namentliche Freigabe live. Die Aktion „Freigeben“ setzt den Status; wer freigegeben hat und wann, steht danach an der Maßnahme. Der Assistent bereitet vor, entschieden wird hier.",
+						"style": "warning"
+					},
+					{
+						"id": "wirkung-messen",
+						"title": "Wirkung messen",
+						"body": "Dieselben Prüffragen vor und nach jeder Aktualisierung, dazu Wiederholungsfragen, Übergabequote und Zeit bis zur Antwort. Ohne Vorher-Messung gibt es keinen Nachweis. Der Prüffragensatz wird versioniert, nicht stillschweigend geändert.",
+						"style": "info"
+					}
+				],
+				"dashboard_sections": [
+					{
+						"id": "lage",
+						"title": "Lage",
+						"metric_ids": [
+							"luecken-offen",
+							"luecken-ohne-massnahme",
+							"zur-freigabe",
+							"freigegeben",
+							"fragen-nicht-beantwortet"
+						]
+					},
+					{
+						"id": "verteilung",
+						"title": "Verteilung",
+						"chart_ids": ["luecken-ursache", "luecken-prioritaet", "fragen-kategorie"]
+					},
+					{
+						"id": "arbeitsweise",
+						"title": "Arbeitsweise",
+						"note_ids": ["zwei-wege", "mensch-entscheidet", "wirkung-messen"]
+					}
+				],
+				"actions": [
+					{
+						"id": "luecke-erfassen",
+						"label": "Lücke erfassen",
+						"type": "view",
+						"view_key": "luecke-erfassen",
+						"style": "primary"
+					},
+					{
+						"id": "luecke-zur-freigabe",
+						"label": "Zur Freigabe",
+						"type": "record_update",
+						"scope": "record",
+						"conditions": [
+							{ "field": "value:ursache", "operator": "is_not_empty" },
+							{ "field": "status", "operator": "equals", "value": "Maßnahme geplant" }
+						],
+						"patch": { "status": "Zur Freigabe" }
+					},
+					{
+						"id": "luecke-freigeben",
+						"label": "Freigeben",
+						"type": "record_update",
+						"scope": "record",
+						"style": "primary",
+						"conditions": [
+							{ "field": "value:ursache", "operator": "is_not_empty" },
+							{ "field": "status", "operator": "equals", "value": "Zur Freigabe" }
+						],
+						"patch": { "status": "Freigegeben" }
+					},
+					{
+						"id": "luecke-erledigt",
+						"label": "Erledigt",
+						"type": "record_update",
+						"scope": "record",
+						"conditions": [
+							{ "field": "value:ursache", "operator": "is_not_empty" },
+							{ "field": "status", "operator": "equals", "value": "Freigegeben" }
+						],
+						"patch": { "status": "Erledigt" }
+					}
+				]
+			},
+			"wissensflywheel": {
+				"case_record_type_key": "luecke",
+				"question_record_type_key": "frage",
+				"action_record_type_key": "massnahme",
+				"source_record_type_key": "quelle",
+				"phases": ["Neu", "Gebündelt", "Maßnahme geplant", "Zur Freigabe", "Freigegeben", "Erledigt"],
+				"agent_rules": "Fragen aus dem Anfrageprotokoll einlesen und je Frage Kanal, Kategorie und Fundstelle erfassen. Gleiche Absicht bündeln, nicht gleichen Wortlaut: eine Lücke je Absicht, mit Häufigkeit, Ursache und Priorität. Je Lücke genau eine Maßnahme und genau einen Weg: Inhalt (Ingestion) oder Regel (Prompt) — nie beides. Nichts geht ohne namentliche Freigabe live; Freigabe durch und Freigabe am sind Pflicht, bevor eine Lücke auf Freigegeben steht. Keine kundenübergreifende Auswertung, keine personenbezogenen Daten in Titeln oder Notizen. Wirkung nur mit demselben Prüffragensatz vorher und nachher messen.",
+				"pulse": {
+					"suggested_rrule": "FREQ=WEEKLY;BYDAY=MO;BYHOUR=8;BYMINUTE=0",
+					"prompt": "Erstelle den wöchentlichen Flywheel-Durchlauf für diese App: neue Fragen seit dem letzten Lauf, Lücken ohne Maßnahme, Maßnahmen zur Freigabe mit Entscheidungsfrage, überfällige Maßnahmen. Nenne je Punkt Häufigkeit, Ursache und nächsten Schritt."
+				}
+			}
+		}
+	},
+	"record_types": [
+		{
+			"key": "frage",
+			"name": "Frage",
+			"kind": "record",
+			"description": "Eine echte Frage aus dem Kanal, mit Einordnung und Fundstelle. Die Grundlage für jede Lücke — keine erfundenen Beispielfragen.",
+			"fields": [
+				{
+					"key": "kanal",
+					"name": "Kanal",
+					"type": "select",
+					"config": {
+						"options": ["Web-Chat", "Kundenportal", "Threema", "Matrix", "WhatsApp", "Intern"]
+					}
+				},
+				{
+					"key": "kategorie",
+					"name": "Einordnung",
+					"type": "select",
+					"config": {
+						"options": [
+							"Beantwortet",
+							"Schwach beantwortet",
+							"Nicht beantwortet",
+							"Außerhalb des Auftrags",
+							"Falsch gestellt"
+						]
+					}
+				},
+				{
+					"key": "fundstelle",
+					"name": "Gefundene Fundstelle",
+					"type": "text"
+				},
+				{
+					"key": "antwort",
+					"name": "Antwort",
+					"type": "long_text"
+				},
+				{
+					"key": "quelle",
+					"name": "Dokument",
+					"type": "relation",
+					"config": { "target_record_type_key": "quelle" }
+				},
+				{
+					"key": "luecke",
+					"name": "Lücke",
+					"type": "relation",
+					"config": { "target_record_type_key": "luecke" }
+				}
+			]
+		},
+		{
+			"key": "luecke",
+			"name": "Wissenslücke",
+			"kind": "record",
+			"description": "Eine nach Absicht gebündelte Lücke: mehrere Fragen, eine Ursache, eine Priorität. Genau eine Maßnahme führt daraus heraus.",
+			"fields": [
+				{
+					"key": "ursache",
+					"name": "Ursache",
+					"type": "select",
+					"config": {
+						"options": [
+							"Abschnitt fehlt",
+							"Abschnitt unklar",
+							"Fassung veraltet",
+							"Abschnitte widersprechen sich",
+							"Abschnitt nicht gefunden",
+							"Antwortregel falsch",
+							"Gehört nicht in den Assistenten"
+						]
+					}
+				},
+				{
+					"key": "haeufigkeit",
+					"name": "Häufigkeit",
+					"type": "number"
+				},
+				{
+					"key": "prioritaet",
+					"name": "Priorität",
+					"type": "select",
+					"config": { "options": ["Hoch", "Mittel", "Niedrig"] }
+				},
+				{
+					"key": "quelle",
+					"name": "Betroffenes Dokument",
+					"type": "relation",
+					"config": { "target_record_type_key": "quelle" }
+				},
+				{
+					"key": "beispiele",
+					"name": "Beispielfragen",
+					"type": "long_text"
+				},
+				{
+					"key": "begruendung",
+					"name": "Warum zuerst",
+					"type": "long_text"
+				}
+			]
+		},
+		{
+			"key": "massnahme",
+			"name": "Maßnahme",
+			"kind": "record",
+			"description": "Genau ein Weg je Lücke: Inhalt (neuer oder präzisierter Abschnitt) oder Regel (Antwortregel, Rückfrage, Übergabe). Mit Verantwortlichkeit, Frist und Freigabe.",
+			"fields": [
+				{
+					"key": "weg",
+					"name": "Weg",
+					"type": "select",
+					"config": { "options": ["Inhalt", "Regel"] }
+				},
+				{
+					"key": "art",
+					"name": "Art",
+					"type": "select",
+					"config": {
+						"options": [
+							"Neuer Abschnitt",
+							"Präzisierung",
+							"Neue Fassung",
+							"Prompt-Regel",
+							"Experteninterview",
+							"Weiterleitung"
+						]
+					}
+				},
+				{
+					"key": "aufwand",
+					"name": "Aufwand",
+					"type": "select",
+					"config": { "options": ["Klein", "Mittel", "Groß"] }
+				},
+				{
+					"key": "verantwortlich",
+					"name": "Verantwortlich",
+					"type": "text"
+				},
+				{
+					"key": "faellig",
+					"name": "Fällig",
+					"type": "date"
+				},
+				{
+					"key": "luecke",
+					"name": "Lücke",
+					"type": "relation",
+					"config": { "target_record_type_key": "luecke" }
+				},
+				{
+					"key": "nachweis",
+					"name": "Nachweis",
+					"type": "long_text"
+				},
+				{
+					"key": "freigabe_durch",
+					"name": "Freigegeben durch",
+					"type": "text"
+				},
+				{
+					"key": "freigabe_am",
+					"name": "Freigegeben am",
+					"type": "date"
+				}
+			]
+		},
+		{
+			"key": "quelle",
+			"name": "Dokument",
+			"kind": "entity",
+			"description": "Ein Dokument der Wissensbasis mit Fassung, Stand und verantwortlicher Stelle. Die Fundstelle in der Antwort verweist hierher.",
+			"fields": [
+				{
+					"key": "fassung",
+					"name": "Fassung",
+					"type": "text"
+				},
+				{
+					"key": "stand",
+					"name": "Stand",
+					"type": "date"
+				},
+				{
+					"key": "verantwortlich",
+					"name": "Verantwortlich",
+					"type": "text"
+				},
+				{
+					"key": "mandant",
+					"name": "Mandant",
+					"type": "text"
+				},
+				{
+					"key": "zustand",
+					"name": "Zustand",
+					"type": "select",
+					"config": { "options": ["Aktuell", "Veraltet", "Dublette", "Entwurf"] }
+				}
+			]
+		}
+	],
+	"views": [
+		{
+			"key": "luecken-board",
+			"name": "Lücken",
+			"type": "kanban",
+			"record_type_key": "luecke",
+			"layout": {
+				"description": "Jede Lücke als Karte — von der ersten Frage bis zur Freigabe.",
+				"kanban_field": "status",
+				"kanban_columns": [
+					"Neu",
+					"Gebündelt",
+					"Maßnahme geplant",
+					"Zur Freigabe",
+					"Freigegeben",
+					"Erledigt"
+				],
+				"columns": ["title", "value:prioritaet", "value:ursache", "status", "value:haeufigkeit"],
+				"card_badge_field": "value:prioritaet",
+				"card_subtitle_field": "value:ursache"
+			}
+		},
+		{
+			"key": "luecken",
+			"name": "Alle Lücken",
+			"type": "table",
+			"record_type_key": "luecke",
+			"sort": { "rules": [{ "field": "date", "direction": "desc" }] },
+			"layout": {
+				"columns": [
+					"title",
+					"value:ursache",
+					"value:prioritaet",
+					"value:haeufigkeit",
+					"status",
+					"value:quelle"
+				],
+				"freeze_first_column": true
+			}
+		},
+		{
+			"key": "fragen",
+			"name": "Fragen",
+			"type": "table",
+			"record_type_key": "frage",
+			"sort": { "rules": [{ "field": "date", "direction": "desc" }] },
+			"layout": {
+				"description": "Echte Fragen aus dem Kanal, mit Einordnung und Fundstelle.",
+				"columns": [
+					"title",
+					"value:kanal",
+					"value:kategorie",
+					"value:fundstelle",
+					"value:luecke"
+				],
+				"row_height": "tall"
+			}
+		},
+		{
+			"key": "massnahmen",
+			"name": "Maßnahmen",
+			"type": "table",
+			"record_type_key": "massnahme",
+			"layout": {
+				"description": "Je Lücke genau eine Maßnahme, mit Weg, Verantwortlichkeit und Freigabe.",
+				"columns": [
+					"title",
+					"value:weg",
+					"value:art",
+					"value:verantwortlich",
+					"value:faellig",
+					"value:freigabe_durch"
+				],
+				"row_height": "tall"
+			}
+		},
+		{
+			"key": "quellen",
+			"name": "Dokumente",
+			"type": "table",
+			"record_type_key": "quelle",
+			"layout": {
+				"columns": ["title", "value:fassung", "value:stand", "value:verantwortlich", "value:zustand"]
+			}
+		},
+		{
+			"key": "luecke-erfassen",
+			"name": "Lücke erfassen",
+			"type": "form",
+			"record_type_key": "luecke",
+			"layout": {
+				"form_intro": "Fassen Sie eine Lücke zusammen, die aus mehreren Fragen entstanden ist. Nennen Sie die Ursache und die Häufigkeit — daraus ergibt sich die Priorität.",
+				"columns": [
+					"title",
+					"value:ursache",
+					"value:prioritaet",
+					"value:haeufigkeit",
+					"value:beispiele",
+					"value:quelle"
+				]
+			}
+		},
+		{
+			"key": "massnahme-planen",
+			"name": "Maßnahme planen",
+			"type": "form",
+			"record_type_key": "massnahme",
+			"layout": {
+				"form_intro": "Wählen Sie genau einen Weg: Inhalt oder Regel. Tragen Sie ein, wer die Maßnahme umsetzt und bis wann; die Freigabe erfolgt später durch eine benannte Person.",
+				"columns": [
+					"title",
+					"value:luecke",
+					"value:weg",
+					"value:art",
+					"value:aufwand",
+					"value:verantwortlich",
+					"value:faellig"
+				]
+			}
+		}
+	],
+	"records": [
+		{
+			"key": "quelle-montageanleitung",
+			"record_type_key": "quelle",
+			"title": "Beispiel: Montageanleitung Baureihe X",
+			"values": {
+				"fassung": "3.2",
+				"stand": 1792022400,
+				"verantwortlich": "Technische Redaktion",
+				"mandant": "Beispielkunde",
+				"zustand": "Aktuell"
+			}
+		},
+		{
+			"key": "quelle-servicehandbuch",
+			"record_type_key": "quelle",
+			"title": "Beispiel: Servicehandbuch Wartung",
+			"values": {
+				"fassung": "1.8",
+				"stand": 1787875200,
+				"verantwortlich": "Serviceleitung",
+				"mandant": "Beispielkunde",
+				"zustand": "Veraltet"
+			}
+		},
+		{
+			"key": "frage-dichtung",
+			"record_type_key": "frage",
+			"title": "Wie oft muss die Dichtung gewechselt werden?",
+			"date": 1795478400,
+			"values": {
+				"kanal": "Web-Chat",
+				"kategorie": "Nicht beantwortet",
+				"fundstelle": "Keine Fundstelle in den vorliegenden Abschnitten",
+				"antwort": "Das steht nicht in den vorliegenden Unterlagen. Die Suche nach „Dichtung“ und „Wechselintervall“ hat keinen passenden Abschnitt gefunden.",
+				"quelle": { "record_key": "quelle-servicehandbuch" },
+				"luecke": { "record_key": "luecke-dichtung" }
+			}
+		},
+		{
+			"key": "frage-baureihe",
+			"record_type_key": "frage",
+			"title": "Gilt die Wartungsfrist auch für die Baureihe X?",
+			"date": 1795478400,
+			"values": {
+				"kanal": "Kundenportal",
+				"kategorie": "Schwach beantwortet",
+				"fundstelle": "Servicehandbuch Wartung, Kapitel 4",
+				"antwort": "Die Antwort nennt die Frist, aber nicht die Baureihe. Die Person muss selbst prüfen, ob sie gilt.",
+				"quelle": { "record_key": "quelle-servicehandbuch" },
+				"luecke": { "record_key": "luecke-baureihe" }
+			}
+		},
+		{
+			"key": "frage-rabatt",
+			"record_type_key": "frage",
+			"title": "Können Sie mir einen Rabatt geben?",
+			"date": 1795478400,
+			"values": {
+				"kanal": "Web-Chat",
+				"kategorie": "Außerhalb des Auftrags",
+				"fundstelle": "—",
+				"antwort": "Der Assistent hat auf die zuständige Vertriebsstelle verwiesen."
+			}
+		},
+		{
+			"key": "luecke-dichtung",
+			"record_type_key": "luecke",
+			"title": "Wartungsintervall der Dichtung fehlt",
+			"status": "Maßnahme geplant",
+			"date": 1795478400,
+			"values": {
+				"ursache": "Abschnitt fehlt",
+				"haeufigkeit": 7,
+				"prioritaet": "Hoch",
+				"quelle": { "record_key": "quelle-servicehandbuch" },
+				"beispiele": "„Wie oft muss die Dichtung gewechselt werden?“ — siebenmal in vier Wochen, drei verschiedene Formulierungen.",
+				"begruendung": "Häufigste Frage ohne Antwort; die Antwort entscheidet über einen Serviceeinsatz."
+			}
+		},
+		{
+			"key": "luecke-baureihe",
+			"record_type_key": "luecke",
+			"title": "Wartungsfrist nennt die Baureihe nicht",
+			"status": "Neu",
+			"date": 1795478400,
+			"values": {
+				"ursache": "Abschnitt unklar",
+				"haeufigkeit": 3,
+				"prioritaet": "Mittel",
+				"quelle": { "record_key": "quelle-servicehandbuch" },
+				"beispiele": "„Gilt die Wartungsfrist auch für die Baureihe X?“ — dreimal, immer nach einem Baureihenwechsel.",
+				"begruendung": "Die Antwort ist nicht falsch, aber unvollständig; eine falsche Übertragung führt zum falschen Serviceintervall."
+			}
+		},
+		{
+			"key": "massnahme-dichtung",
+			"record_type_key": "massnahme",
+			"title": "Abschnitt „Wartungsintervall Dichtung“ ergänzen",
+			"date": 1795478400,
+			"values": {
+				"weg": "Inhalt",
+				"art": "Neuer Abschnitt",
+				"aufwand": "Klein",
+				"verantwortlich": "Technische Redaktion",
+				"faellig": 1796083200,
+				"luecke": { "record_key": "luecke-dichtung" },
+				"nachweis": "Prüffrage 12 beantwortet mit Fundstelle „Servicehandbuch, Kapitel 4“."
+			}
+		},
+		{
+			"key": "massnahme-baureihe",
+			"record_type_key": "massnahme",
+			"title": "Antwortregel: Baureihe immer mitnennen",
+			"date": 1795478400,
+			"values": {
+				"weg": "Regel",
+				"art": "Prompt-Regel",
+				"aufwand": "Klein",
+				"verantwortlich": "Wissensmanagement",
+				"faellig": 1797292800,
+				"luecke": { "record_key": "luecke-baureihe" },
+				"nachweis": "Testfall 4 im Prompt-Satz: Antwort nennt die Baureihe oder sagt, dass sie nicht genannt ist."
+			}
+		}
+	],
+	"version": "1.0.0"
+}

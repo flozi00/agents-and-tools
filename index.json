@@ -324,6 +324,13 @@
       "description": "Run plausibility checks on your own tax, accounting, payroll and year-end data: saved check rules and prior-year comparisons flag the anomalies, the assistant drafts a review note with the triggering rule and the numbers, and the professional decision stays with your team.",
       "version": "1.0.0",
       "category": "Tax"
+    },
+    {
+      "id": "wissens-flywheel",
+      "name": "Wissens-Flywheel",
+      "description": "Macht aus echten Fragen eine bessere Wissensbasis: Das Anfrageprotokoll wird zu gebündelten Lücken, jede Lücke zu genau einer Maßnahme auf genau einem Weg (Inhalt oder Regel), und nichts geht ohne namentliche Freigabe live.",
+      "version": "1.0.0",
+      "category": "Knowledge"
     }
   ]
 }
