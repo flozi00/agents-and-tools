@@ -108,16 +108,17 @@ repositories.
 
 ### Vorlagen für Wissensassistenten
 
-Vier aufeinander abgestimmte Assistenten bilden den Aufbau eines Wissensassistenten ab. Jede Vorlage ist einzeln installierbar; zusammen ergeben sie den Ablauf von den Handbüchern bis zum gepflegten Wissen.
+Fünf aufeinander abgestimmte Assistenten bilden den Aufbau eines Wissensassistenten ab. Jede Vorlage ist einzeln installierbar; zusammen ergeben sie den Ablauf von den Handbüchern bis zum gepflegten Wissen.
 
 | Vorlage | Baustein | Ergebnis |
 | --- | --- | --- |
-| `wissensassistent-ingestion` | Handbücher für die Wissensbasis aufbereiten | Bestandsaufnahme, Zuschnitt, Metadaten, Prüffragen vor dem Hochladen |
-| `wissensassistent-gespraechsfuehrung` | Prompting und Gesprächsführung | System-Prompt mit Antwortregeln, Rückfragen, Quellenangaben und Übergabe an Menschen |
-| `wissensassistent-flywheel` | Wissens-Flywheel mit Human in the Loop | Auswertung echter Fragen, gebündelte Lücken, Prüfaufträge, Wirkungsmessung |
+| `wissensassistent-ingestion` | Handbücher für die Wissensbasis aufbereiten | Bestandsaufnahme, Zuschnitt an den Markdown-Überschriften, Metadaten, Prüffragen vor dem Hochladen |
+| `wissensassistent-gespraechsfuehrung` | Prompting und Gesprächsführung | System-Prompt mit Antwortregeln, Rückfragen, Fundstellen und Übergabe an Menschen |
+| `wissensassistent-abnahmetest` | Nachweis vor dem Livegang | Prüffragensatz, Bewertung von Antwort und Fundstelle, Kennzahlen und Schwellen |
+| `wissensassistent-flywheel` | Wissens-Flywheel mit Human in the Loop | Auswertung des Anfrageprotokolls, gebündelte Lücken, Prüfaufträge, Wirkungsmessung |
 | `wissensassistent-experteninterview` | Geführte Experteninterviews | Interviewleitfaden, Gesprächsführung und Wissensartikel für Wissen, das in keinem Handbuch steht |
 
-Die Vorlagen enthalten bewusst keine Wissensbasis, kein Basismodell und keine Zugriffsrechte: Diese Entscheidungen trifft die Installation. `wissensassistent-ingestion` und `wissensassistent-flywheel` bringen `table_analysis` für angehängte Bestands- und Frageprotokolle mit.
+Die Vorlagen enthalten bewusst keine Wissensbasis, kein Basismodell und keine Zugriffsrechte: Diese Entscheidungen trifft die Installation. `wissensassistent-ingestion`, `wissensassistent-abnahmetest` und `wissensassistent-flywheel` bringen `table_analysis` für angehängte Bestands-, Prüf- und Frageprotokolle mit.
 
 ## Apps
 
