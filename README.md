@@ -106,6 +106,19 @@ only list tool ids from this hub; they are installed as dependencies. `apps` may
 only list app ids from this hub. `skill_libraries` may only name public GitHub
 repositories.
 
+### Vorlagen für Wissensassistenten
+
+Vier aufeinander abgestimmte Assistenten bilden den Aufbau eines Wissensassistenten ab. Jede Vorlage ist einzeln installierbar; zusammen ergeben sie den Ablauf von den Handbüchern bis zum gepflegten Wissen.
+
+| Vorlage | Baustein | Ergebnis |
+| --- | --- | --- |
+| `wissensassistent-ingestion` | Handbücher für die Wissensbasis aufbereiten | Bestandsaufnahme, Zuschnitt, Metadaten, Prüffragen vor dem Hochladen |
+| `wissensassistent-gespraechsfuehrung` | Prompting und Gesprächsführung | System-Prompt mit Antwortregeln, Rückfragen, Quellenangaben und Übergabe an Menschen |
+| `wissensassistent-flywheel` | Wissens-Flywheel mit Human in the Loop | Auswertung echter Fragen, gebündelte Lücken, Prüfaufträge, Wirkungsmessung |
+| `wissensassistent-experteninterview` | Geführte Experteninterviews | Interviewleitfaden, Gesprächsführung und Wissensartikel für Wissen, das in keinem Handbuch steht |
+
+Die Vorlagen enthalten bewusst keine Wissensbasis, kein Basismodell und keine Zugriffsrechte: Diese Entscheidungen trifft die Installation. `wissensassistent-ingestion` und `wissensassistent-flywheel` bringen `table_analysis` für angehängte Bestands- und Frageprotokolle mit.
+
 ## Apps
 
 An app is a ready-made EU-Prompt app (record types, views, dashboard,

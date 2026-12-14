@@ -114,6 +114,38 @@
       "tools": [
         "mediawiki"
       ]
+    },
+    {
+      "id": "wissensassistent-experteninterview",
+      "name": "Wissensassistent: Experteninterview",
+      "description": "Zuständig für geführte Interviews mit erfahrenen Kolleginnen und Kollegen, um Wissen zu erheben, das in keinem Handbuch steht. Nutzen beim Vorbereiten, Durchführen und Auswerten solcher Gespräche und beim Schreiben des Wissensartikels. Nicht für Beurteilungen von Personen oder für vertrauliche Angaben ohne Freigabe.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "wissensassistent-flywheel",
+      "name": "Wissensassistent: Wissens-Flywheel",
+      "description": "Zuständig für den Regelkreis aus echten Fragen, Wissenslücken und menschlicher Freigabe. Nutzen beim Auswerten von Frageprotokollen, beim Bündeln von Lücken und beim Vorbereiten der Prüfung. Nicht für automatische Änderungen an der Wissensbasis oder für personenbezogene Auswertungen.",
+      "version": "1.0.0",
+      "tools": [
+        "table_analysis"
+      ]
+    },
+    {
+      "id": "wissensassistent-gespraechsfuehrung",
+      "name": "Wissensassistent: Prompt & Gesprächsführung",
+      "description": "Zuständig für System-Prompt und Gesprächsführung eines Wissensassistenten. Nutzen beim Entwerfen und Nachschärfen von Antwortregeln, Rückfragen, Quellenangaben und Übergaben an Menschen. Nicht für die Aufbereitung der Quelldokumente oder für Freigabeentscheidungen.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "wissensassistent-ingestion",
+      "name": "Wissensassistent: Ingestion",
+      "description": "Zuständig für die Aufbereitung von Handbüchern, Richtlinien und Anleitungen für die Wissensbasis. Nutzen bei der Bestandsaufnahme, beim Zuschneiden in eigenständige Abschnitte, bei Metadaten und bei Prüffragen vor dem Hochladen. Nicht für das Hochladen selbst, für inhaltliche Freigaben oder für das Umschreiben von Normtexten.",
+      "version": "1.0.0",
+      "tools": [
+        "table_analysis"
+      ]
     }
   ],
   "tools": [
