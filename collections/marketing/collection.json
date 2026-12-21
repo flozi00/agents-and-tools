@@ -1,0 +1,29 @@
+{
+	"id": "marketing",
+	"name": "Marketing",
+	"version": "1.0.0",
+	"description": "Zuständig für Kampagnen und Inhalte: Texte in der Markenstimme schreiben, Redaktionspläne und Kanalanpassungen erstellen, Briefings und Ergebnisse zusammenfassen und Tabellen auswerten. Nutzen für Marketingteams. Nicht für die Freigabe oder Veröffentlichung.",
+	"assistants": [
+		"marketing-kampagnentext",
+		"marketing-redaktionsplan",
+		"marketing-auswertung",
+		"email-profi",
+		"tabellen-analyst"
+	],
+	"apps": [],
+	"examples": {
+		"face": "Marketing",
+		"knowledge": {
+			"name": "Beispielwissen {{company}} {{face}}",
+			"description": "Markenstimme, Kampagnenbriefing, Zielgruppen und Kanalrichtlinien eines Beispielunternehmens.",
+			"documents": [
+				"ueber-diese-beispiele",
+				"markenstimme",
+				"kampagnenbriefing",
+				"zielgruppen-und-personas",
+				"kanalrichtlinien"
+			],
+			"assistants": ["marketing-kampagnentext", "marketing-redaktionsplan", "marketing-auswertung"]
+		}
+	}
+}

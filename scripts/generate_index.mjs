@@ -121,6 +121,115 @@ export function readApp(root, id) {
 	if (truthy(template.category)) entry.category = template.category;
 	return entry;
 }
+// A collection names a target group's assistants and apps; its optional example documents are
+// fictional and only installed on demo instances. File locations derive from ids.
+export const COLLECTION_KEYS = [
+	'id',
+	'name',
+	'version',
+	'description',
+	'assistants',
+	'apps',
+	'examples'
+];
+export const COLLECTION_EXAMPLES_KEYS = ['face', 'knowledge'];
+export const COLLECTION_KNOWLEDGE_KEYS = ['name', 'description', 'documents', 'assistants'];
+// The server's limits for the example knowledge base, and the placeholder company name that only
+// the tokens may stand for (the installer replaces them).
+export const COLLECTION_MAX_DOCUMENTS = 12;
+export const COLLECTION_MAX_DOCUMENT_BYTES = 1024 * 1024;
+export const COLLECTION_PLACEHOLDER_COMPANY = 'Beispielgruppe';
+function collectionKeys(value, allowed, label, optional = []) {
+	if (!object(value)) throw new Error(`${label} must be an object`);
+	for (const key of Object.keys(value))
+		if (!allowed.includes(key)) throw new Error(`${label}: unknown field "${key}"`);
+	for (const key of allowed)
+		if (!optional.includes(key) && !Object.hasOwn(value, key))
+			throw new Error(`${label}: "${key}" is required`);
+}
+function collectionNoPlaceholder(text, where) {
+	if (text.includes(COLLECTION_PLACEHOLDER_COMPANY))
+		throw new Error(`${where} names "${COLLECTION_PLACEHOLDER_COMPANY}": use the tokens only`);
+}
+function collectionText(value, key, label) {
+	if (typeof value[key] !== 'string' || !strip(value[key]))
+		throw new Error(`${label}: "${key}" must be non-empty text`);
+}
+function collectionIds(value, key, known, label, kind, atLeastOne) {
+	const ids = value[key];
+	if (!Array.isArray(ids)) throw new Error(`${label}: "${key}" must be an array`);
+	if (atLeastOne && ids.length === 0)
+		throw new Error(`${label}: "${key}" needs at least one entry`);
+	for (const id of ids)
+		if (typeof id !== 'string' || !known.has(id))
+			throw new Error(`${label}: references unknown hub ${kind} "${id}"`);
+	if (new Set(ids).size !== ids.length) throw new Error(`${label}: "${key}" lists an id twice`);
+	return ids;
+}
+export function readCollection(root, id, knownAssistants, knownApps) {
+	if (!APP_ID.test(id)) throw new Error(`collection id "${id}" must be lowercase kebab-case`);
+	const label = `collections/${id}`;
+	const path = join(root, 'collections', id, 'collection.json');
+	if (!file(path)) throw new Error(`${label}/collection.json is missing`);
+	const template = readJson(path);
+	if (!object(template)) throw new Error(`${label}: collection.json must contain an object`);
+	collectionKeys(template, COLLECTION_KEYS, label, ['examples']);
+	if (template.id !== id) throw new Error(`${label}: "id" must equal the directory name`);
+	for (const key of ['name', 'description', 'version']) collectionText(template, key, label);
+	const assistants = collectionIds(
+		template,
+		'assistants',
+		knownAssistants,
+		label,
+		'assistant',
+		true
+	);
+	const apps = collectionIds(template, 'apps', knownApps, label, 'app', false);
+	const examples = template.examples;
+	if (Object.hasOwn(template, 'examples')) {
+		const where = `${label}: examples`;
+		const inner = `${where}.knowledge`;
+		collectionKeys(examples, COLLECTION_EXAMPLES_KEYS, where);
+		collectionText(examples, 'face', where);
+		collectionNoPlaceholder(examples.face, `${where}.face`);
+		const knowledge = examples.knowledge;
+		collectionKeys(knowledge, COLLECTION_KNOWLEDGE_KEYS, inner);
+		for (const key of ['name', 'description']) {
+			collectionText(knowledge, key, inner);
+			collectionNoPlaceholder(knowledge[key], `${inner}.${key}`);
+		}
+		const documents = knowledge.documents;
+		if (!Array.isArray(documents) || documents.length === 0)
+			throw new Error(`${inner}: "documents" must be a non-empty array`);
+		if (documents.length > COLLECTION_MAX_DOCUMENTS)
+			throw new Error(`${inner}: at most ${COLLECTION_MAX_DOCUMENTS} documents are allowed`);
+		for (const name of documents) {
+			if (typeof name !== 'string' || !APP_ID.test(name))
+				throw new Error(`${inner}: document name "${name}" must be lowercase kebab-case`);
+			const document = join(root, 'collections', id, 'examples', `${name}.md`);
+			if (!file(document)) throw new Error(`${label}/examples/${name}.md is missing or empty`);
+			const bytes = readFileSync(document);
+			if (bytes.length > COLLECTION_MAX_DOCUMENT_BYTES)
+				throw new Error(`${label}/examples/${name}.md is larger than 1 MiB`);
+			const text = bytes.toString('utf8');
+			if (!strip(text)) throw new Error(`${label}/examples/${name}.md is missing or empty`);
+			collectionNoPlaceholder(text, `${label}/examples/${name}.md`);
+		}
+		if (new Set(documents).size !== documents.length)
+			throw new Error(`${inner}: "documents" lists a name twice`);
+		const members = new Set(assistants);
+		collectionIds(knowledge, 'assistants', members, inner, 'assistant', true);
+	}
+	return {
+		id,
+		name: template.name,
+		description: template.description,
+		version: template.version,
+		assistants,
+		apps,
+		has_examples: Object.hasOwn(template, 'examples')
+	};
+}
 export function generateIndex(root = HUB) {
 	const tools = directories(root, 'tools').map((id) => {
 		const record = readTool(root, id);
@@ -186,7 +295,11 @@ export function generateIndex(root = HUB) {
 		if (truthy(template.profile_image_url)) entry.profile_image_url = template.profile_image_url;
 		return entry;
 	});
-	const index = { version: 1, assistants, tools, apps };
+	const knownAssistants = new Set(assistants.map((assistant) => assistant.id));
+	const collections = directories(root, 'collections').map((id) =>
+		readCollection(root, id, knownAssistants, knownApps)
+	);
+	const index = { version: 1, assistants, tools, apps, collections };
 	writeFileSync(join(root, 'index.json'), JSON.stringify(index, null, 2) + '\n', 'utf8');
 	return index;
 }
@@ -195,7 +308,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
 		if (process.argv.length !== 2) throw new Error('usage: node scripts/generate_index.mjs');
 		const index = generateIndex();
 		console.log(
-			`index.json written: ${index.assistants.length} assistants, ${index.tools.length} tools, ${index.apps.length} apps`
+			`index.json written: ${index.assistants.length} assistants, ${index.tools.length} tools, ${index.apps.length} apps, ${index.collections.length} collections`
 		);
 	} catch (error) {
 		console.error(`error: ${error.message}`);

@@ -21,11 +21,14 @@ tools/<tool_id>/metadata.json    native catalog metadata
 tools/<tool_id>/tool.py          external Python catalog compatibility
 assistants/<assistant_id>/assistant.json
 apps/<app_id>/app.json
+collections/<collection_id>/collection.json
+collections/<collection_id>/examples/<name>.md   optional fictional example documents
 ```
 
 The backend reads `index.json`, each tool's selected source (`tool.json` for
 `format: "primeline-native"`, otherwise `tool.py`), and
-`assistants/<id>/assistant.json` and `apps/<id>/app.json`. File locations are derived from ids, never
+`assistants/<id>/assistant.json`, `apps/<id>/app.json` and
+`collections/<id>/collection.json`. File locations are derived from ids, never
 from paths inside the index. Both tool formats retain the installation's
 existing access checks, valves and private execution VM.
 
@@ -146,6 +149,69 @@ installation-local keys (`access_grants`, `exported_at`, `source_project_id`,
 `source_project_name`) and regenerates `index.json`. It warns when records are
 included: publish only sample data, never client data. Bump `version` when you
 replace an app.
+
+## Collections
+
+A collection is a named set of assistants and apps for one target group (law
+firm, practice, insurance, IT service, sales, marketing). An administrator
+installs the whole set in one step. `collection_id` must be lowercase
+kebab-case and equal to the directory name. `collection.json`:
+
+```json
+{
+	"id": "kanzlei",
+	"name": "Kanzlei",
+	"version": "1.0.0",
+	"description": "Zuständig für … Nutzen bei … Nicht für …",
+	"assistants": ["kanzlei-vertragspruefung"],
+	"apps": [],
+	"examples": {
+		"face": "Recht",
+		"knowledge": {
+			"name": "Beispielwissen {{company}} {{face}}",
+			"description": "Erfundene Unterlagen …",
+			"documents": ["ueber-diese-beispiele", "klausel-playbook-liefervertraege"],
+			"assistants": ["kanzlei-vertragspruefung"]
+		}
+	}
+}
+```
+
+Enforced by `generate_index.mjs` (the index is not written when one fails):
+
+- Exactly these keys; `examples` is optional. `name`, `description` and
+  `version` are non-empty text.
+- `assistants` (at least one) and `apps` list ids that exist in this Hub, each
+  at most once.
+- `examples.knowledge.documents`: 1 to 12 kebab-case names, each at most once,
+  each with a non-empty `examples/<name>.md` of at most 1 MiB.
+  `examples.knowledge.assistants` is a non-empty subset of the collection's
+  `assistants`.
+- The literal placeholder company name “Beispielgruppe” appears nowhere in
+  `examples.face`, the knowledge name or description, or any example document;
+  only the tokens stand for it.
+- `index.json` lists each collection as `id`, `name`, `description`, `version`,
+  `assistants`, `apps` and `has_examples`.
+
+Conventions reviewers check (not machine-enforced):
+
+- The description follows the assistant rule (“Zuständig für … Nutzen bei …
+  Nicht für …”).
+- A collection brings no new kind of content: its assistants and apps stay
+  portable and work for real customers without the example documents. Installing
+  a collection must not download anything or need credentials, so a collection
+  does not list assistants with `skill_libraries` or tools that call external
+  services needing access.
+- Assistant suggestion prompts make sense without the example documents.
+- The example documents are the only fictional part. The first one
+  (`ueber-diese-beispiele`) says that company, people, cases and figures are
+  invented and that nothing is advice. They contain no real firm, person, case
+  number, IBAN, phone number or e-mail address, and no product or competitor
+  brands.
+- Example documents are only installed on demo instances, never on a production
+  installation. They may use two tokens that the installer replaces: `{{company}}`
+  (the fictional umbrella company) and `{{face}}` (the collection's
+  `examples.face`). Only `examples.knowledge.name` and the documents use them.
 
 ## Übernommene Werkzeuge
 

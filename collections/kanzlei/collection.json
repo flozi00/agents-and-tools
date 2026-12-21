@@ -1,0 +1,31 @@
+{
+	"id": "kanzlei",
+	"name": "Kanzlei",
+	"version": "1.0.0",
+	"description": "Zuständig für den Kanzleialltag: Vertragsklauseln gegen das Playbook prüfen, Fristen und Schreiben vorbereiten, Mandate aufnehmen. Nutzen für Anwältinnen, Anwälte und Sachbearbeitung. Nicht für verbindliche Rechtsberatung oder die Fristbestimmung im Einzelfall.",
+	"assistants": [
+		"kanzlei-vertragspruefung",
+		"kanzlei-fristen-schreiben",
+		"kanzlei-mandatsaufnahme"
+	],
+	"apps": [],
+	"examples": {
+		"face": "Recht",
+		"knowledge": {
+			"name": "Beispielwissen {{company}} {{face}}",
+			"description": "Erfundene interne Richtlinien einer Beispielkanzlei: Klausel-Playbook, Fristenrichtlinie, Aufnahme-Checkliste und eine Beispielakte.",
+			"documents": [
+				"ueber-diese-beispiele",
+				"klausel-playbook-liefervertraege",
+				"fristen-und-wiedervorlage-richtlinie",
+				"mandatsaufnahme-checkliste",
+				"beispielakte-liefervertrag"
+			],
+			"assistants": [
+				"kanzlei-vertragspruefung",
+				"kanzlei-fristen-schreiben",
+				"kanzlei-mandatsaufnahme"
+			]
+		}
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"id": "it-service",
+	"name": "IT-Service",
+	"version": "1.0.0",
+	"description": "Zuständig für den Service-Desk und den Systembetrieb: Störungen anhand von Runbooks und Eskalationsmatrix bearbeiten, Incident-Berichte und Change-Anträge entwerfen, Ein- und Austritte vorbereiten. Nutzen für IT-Teams und Rufbereitschaft. Nicht für den Zugriff auf Systeme oder Freigaben.",
+	"assistants": ["it-service-servicedesk", "it-service-incident-change", "it-service-ein-austritt"],
+	"apps": [],
+	"examples": {
+		"face": "IT-Service",
+		"knowledge": {
+			"name": "Beispielwissen {{company}} {{face}}",
+			"description": "Runbook, Eskalationsmatrix, Ein- und Austrittscheckliste und Change-Verfahren einer Beispiel-IT.",
+			"documents": [
+				"ueber-diese-beispiele",
+				"runbook-vpn-verbindung",
+				"eskalationsmatrix",
+				"checkliste-ein-und-austritt",
+				"change-verfahren"
+			],
+			"assistants": [
+				"it-service-servicedesk",
+				"it-service-incident-change",
+				"it-service-ein-austritt"
+			]
+		}
+	}
+}

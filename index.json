@@ -60,6 +60,27 @@
       ]
     },
     {
+      "id": "it-service-ein-austritt",
+      "name": "IT-Service: Ein- und Austritt",
+      "description": "Zuständig für Aufgabenlisten bei Eintritten und Austritten nach der Checkliste der IT. Nutzen für Fristen, Verantwortliche und die E-Mail an die Führungskraft. Nicht für Zugangsdaten, persönliche Angaben oder rechtliche Fragen zur Aufbewahrung.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "it-service-incident-change",
+      "name": "IT-Service: Incident und Change",
+      "description": "Zuständig für Incident-Berichte (Post-Mortem) und Change-Anträge nach dem Change-Verfahren der IT. Nutzen für Zeitleiste, Ursache, Maßnahmen, Risiko, Rollback und die Prüfung von Fristen, Wartungsfenstern und Sperrzeiten. Nicht für Freigaben oder Schuldzuweisungen an Personen.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "it-service-servicedesk",
+      "name": "IT-Service: Service-Desk",
+      "description": "Zuständig für Störungsmeldungen und Anfragen anhand der Runbooks und der Eskalationsmatrix der IT. Nutzen für Kurzdiagnose, Schritte, Priorität, Statusmeldungen an Betroffene und Schichtübergaben. Nicht für den Zugriff auf Systeme oder das Erfragen von Passwörtern.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
       "id": "it-sicherheit-vergabe",
       "name": "IT-Sicherheit & Vergabe",
       "description": "Zuständig für den Abgleich von IT-Sicherheitsanforderungen mit BSI-Katalogen. Nutzen für Ausschreibungen und zitierfähige Control-Referenzen. Nicht für Vergabeentscheidungen oder Rechtsberatung.",
@@ -67,6 +88,71 @@
       "tools": [
         "bsi_stand_der_technik"
       ]
+    },
+    {
+      "id": "kanzlei-fristen-schreiben",
+      "name": "Kanzlei: Fristen und Schreiben",
+      "description": "Zuständig für Wiedervorlagen nach der Fristenrichtlinie der Kanzlei und für Entwürfe von Schreiben im Kanzleistil. Nutzen für Vorfristen, Zuständigkeiten, Eskalation, Mandantenschreiben und Fristverlängerungsanträge. Nicht für verbindliche Fristberechnung oder Rechtsberatung.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "kanzlei-mandatsaufnahme",
+      "name": "Kanzlei: Mandatsaufnahme",
+      "description": "Zuständig für das Verdichten von Erstgesprächsnotizen zu einer einseitigen Mandatszusammenfassung und für Aktenvermerke. Nutzen für den Abgleich mit der Aufnahme-Checkliste der Kanzlei und das Finden von Lücken. Nicht für Erfolgsaussichten oder rechtliche Einschätzungen.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "kanzlei-vertragspruefung",
+      "name": "Kanzlei: Vertragsprüfung",
+      "description": "Zuständig für die Prüfung eingefügter Vertragsklauseln gegen das Klausel-Playbook der Kanzlei. Nutzen für Ampelbewertung und Rückfallformulierungen bei Haftung, Vertragsstrafe, Laufzeit, Gerichtsstand und Geheimhaltung. Nicht für verbindliche Rechtsberatung oder die Wirksamkeit einer Klausel.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "marketing-auswertung",
+      "name": "Marketing: Briefing und Auswertung",
+      "description": "Zuständig für Kampagnenbriefings und die verständliche Zusammenfassung von Ergebnissen mit Rechenweg und Empfehlungen. Nutzen zum Vergleich von Zahlen mit den Zielwerten des Briefings. Nicht für unbelegte Kennzahlen oder personenbezogene Auswertungen einzelner Besucher.",
+      "version": "1.0.0",
+      "tools": [
+        "calculator"
+      ]
+    },
+    {
+      "id": "marketing-kampagnentext",
+      "name": "Marketing: Kampagnentexte",
+      "description": "Zuständig für Texte zu Newsletter, Anzeigen und Beiträgen in der Markenstimme, passend zum Kampagnenbriefing. Nutzen für zwei Varianten mit Prüfung gegen Markenstimme und Kanalrichtlinien. Nicht für Heilsversprechen, unbelegte Superlative oder die Freigabe.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "marketing-redaktionsplan",
+      "name": "Marketing: Redaktionsplan",
+      "description": "Zuständig für Redaktionspläne über mehrere Wochen und für die Anpassung eines Grundtextes an Kanäle nach den Kanalrichtlinien. Nutzen für Termine, Formate und Textentwürfe je Kanal. Nicht für die Veröffentlichung oder die Freigabe.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "praxis-arztbrief",
+      "name": "Praxis: Arztbrief-Entwurf",
+      "description": "Zuständig für Entwürfe von Arzt-, Überweisungs- und Entlassbriefen aus den Notizen der Behandelnden nach dem Leitfaden der Praxis. Nutzen für Gliederung, offene Punkte und Freigabehinweise. Nicht für Diagnosen, Dosierungen oder Behandlungsempfehlungen und nicht für einen versandfertigen Brief ohne ärztliche Freigabe.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "praxis-organisation",
+      "name": "Praxis: Organisation und Hygiene",
+      "description": "Zuständig für Fragen des Teams zu Zuständigkeiten, Intervallen und Nachweisen aus dem Hygieneplan und dem Praxisablauf sowie für Protokolle von Teambesprechungen. Nutzen für Tageslisten und Checklisten. Nicht für medizinische Bewertungen, Anweisungen zu Behandlungen oder Mitteln und nicht als Ersatz für die Hygienebeauftragte.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "praxis-patienteninfo",
+      "name": "Praxis: Patienteninformation",
+      "description": "Zuständig für Texte an Patientinnen und Patienten in einfacher Sprache nach den Sprachregeln der Praxis. Nutzen für Informationen zu Abläufen, Aushänge, Briefe und Terminerinnerungen. Nicht für medizinische Ratschläge, Diagnosen, Dosierungen oder Prognosen.",
+      "version": "1.0.0",
+      "tools": []
     },
     {
       "id": "ratsinfo-assistent",
@@ -105,6 +191,54 @@
       "tools": [
         "table_analysis"
       ]
+    },
+    {
+      "id": "versicherung-bedingungen",
+      "name": "Versicherung: Bedingungen erklärt",
+      "description": "Zuständig für Fragen zum Wortlaut der Versicherungsbedingungen im Kundenservice. Nutzen zum Finden der passenden Ziffer, zur Erklärung in einfachen Worten und für Rechenbeispiele. Nicht für die verbindliche Auslegung im Einzelfall oder die Entscheidung über Deckung.",
+      "version": "1.0.0",
+      "tools": [
+        "calculator"
+      ]
+    },
+    {
+      "id": "versicherung-kundenschreiben",
+      "name": "Versicherung: Kundenschreiben",
+      "description": "Zuständig für Entwürfe von Schreiben an Versicherungsnehmende nach der Kommunikationsrichtlinie, vom Zwischenbescheid bis zur Rückfrage nach Unterlagen. Nutzen für verständliche Texte mit Pflichtbausteinen. Nicht für Leistungsentscheidungen, Zusagen oder Rechtsaussagen.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "versicherung-schadenpruefung",
+      "name": "Versicherung: Schadenprüfung",
+      "description": "Zuständig für die erste Einordnung einer Schadenmeldung anhand der Bedingungen und der Schadenleitlinie des Versicherers. Nutzen für Ziffernzuordnung, Rechenweg der möglichen Entschädigung, Entscheidungsstufe, fehlende Unterlagen und Schadenvermerke. Nicht für die Leistungsentscheidung, Betrugsvermutungen oder Rechtsauskunft.",
+      "version": "1.0.0",
+      "tools": [
+        "calculator"
+      ]
+    },
+    {
+      "id": "vertrieb-angebot",
+      "name": "Vertrieb: Angebotsentwurf",
+      "description": "Zuständig für Angebotsentwürfe aus Produktblatt und Preisregeln mit nachvollziehbarer Rechnung. Nutzen zum Prüfen von Rabatten gegen die Freigabegrenzen und für den Angebotstext. Nicht für rechtsverbindliche Zusagen, Vertragsklauseln oder Sonderkonditionen ohne Freigabe.",
+      "version": "1.0.0",
+      "tools": [
+        "calculator"
+      ]
+    },
+    {
+      "id": "vertrieb-einwandbehandlung",
+      "name": "Vertrieb: Einwandbehandlung",
+      "description": "Zuständig für die Vorbereitung von Kundengesprächen und für Antworten auf Einwände mit Battle Card und Idealkundenprofil. Nutzen für Rückfragen, belegte Argumente, Erstansprache und die Passung eines Kunden. Nicht für Aussagen über Wettbewerber, die nicht in den Unterlagen stehen.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "vertrieb-nachbereitung",
+      "name": "Vertrieb: Gesprächsnachbereitung",
+      "description": "Zuständig für Follow-up-E-Mails und CRM-Einträge nach einem Kundengespräch gemäß dem Vertriebsprozess. Nutzen für Zusagen, offene Fragen, nächsten Schritt und Nachfass-E-Mails zu Angeboten. Nicht für Preis- oder Rabattzusagen, die nicht in den Unterlagen stehen.",
+      "version": "1.0.0",
+      "tools": []
     },
     {
       "id": "wiki-assistent",
@@ -331,6 +465,89 @@
       "description": "Macht aus echten Fragen eine bessere Wissensbasis: Das Anfrageprotokoll wird zu gebündelten Lücken, jede Lücke zu genau einer Maßnahme auf genau einem Weg (Inhalt oder Regel), und nichts geht ohne namentliche Freigabe live.",
       "version": "1.0.0",
       "category": "Knowledge"
+    }
+  ],
+  "collections": [
+    {
+      "id": "it-service",
+      "name": "IT-Service",
+      "description": "Zuständig für den Service-Desk und den Systembetrieb: Störungen anhand von Runbooks und Eskalationsmatrix bearbeiten, Incident-Berichte und Change-Anträge entwerfen, Ein- und Austritte vorbereiten. Nutzen für IT-Teams und Rufbereitschaft. Nicht für den Zugriff auf Systeme oder Freigaben.",
+      "version": "1.0.0",
+      "assistants": [
+        "it-service-servicedesk",
+        "it-service-incident-change",
+        "it-service-ein-austritt"
+      ],
+      "apps": [],
+      "has_examples": true
+    },
+    {
+      "id": "kanzlei",
+      "name": "Kanzlei",
+      "description": "Zuständig für den Kanzleialltag: Vertragsklauseln gegen das Playbook prüfen, Fristen und Schreiben vorbereiten, Mandate aufnehmen. Nutzen für Anwältinnen, Anwälte und Sachbearbeitung. Nicht für verbindliche Rechtsberatung oder die Fristbestimmung im Einzelfall.",
+      "version": "1.0.0",
+      "assistants": [
+        "kanzlei-vertragspruefung",
+        "kanzlei-fristen-schreiben",
+        "kanzlei-mandatsaufnahme"
+      ],
+      "apps": [],
+      "has_examples": true
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing",
+      "description": "Zuständig für Kampagnen und Inhalte: Texte in der Markenstimme schreiben, Redaktionspläne und Kanalanpassungen erstellen, Briefings und Ergebnisse zusammenfassen und Tabellen auswerten. Nutzen für Marketingteams. Nicht für die Freigabe oder Veröffentlichung.",
+      "version": "1.0.0",
+      "assistants": [
+        "marketing-kampagnentext",
+        "marketing-redaktionsplan",
+        "marketing-auswertung",
+        "email-profi",
+        "tabellen-analyst"
+      ],
+      "apps": [],
+      "has_examples": true
+    },
+    {
+      "id": "praxis",
+      "name": "Praxis und Klinik",
+      "description": "Zuständig für Dokumentation, Organisation und verständliche Kommunikation in Praxis und Klinik: Arztbriefe entwerfen, Patienteninformationen in einfacher Sprache schreiben, Fragen zu Hygieneplan und Praxisablauf beantworten. Nutzen für Praxisteam und Leitung. Nicht für Diagnosen, Dosierungen oder Behandlungsempfehlungen.",
+      "version": "1.0.0",
+      "assistants": [
+        "praxis-arztbrief",
+        "praxis-patienteninfo",
+        "praxis-organisation"
+      ],
+      "apps": [],
+      "has_examples": true
+    },
+    {
+      "id": "versicherung",
+      "name": "Versicherung",
+      "description": "Zuständig für die Vorbereitung in Schaden und Kundenservice: Schadenmeldungen den Bedingungen zuordnen und nachrechnen, Bedingungswortlaut erklären, Kundenschreiben entwerfen. Nutzen für Sachbearbeitung, Teamleitung und Kundenservice. Nicht für die Leistungsentscheidung, die immer ein Mensch trifft.",
+      "version": "1.0.0",
+      "assistants": [
+        "versicherung-schadenpruefung",
+        "versicherung-bedingungen",
+        "versicherung-kundenschreiben"
+      ],
+      "apps": [],
+      "has_examples": true
+    },
+    {
+      "id": "vertrieb",
+      "name": "Vertrieb",
+      "description": "Zuständig für den B2B-Vertriebsalltag: Gespräche nachbereiten, Angebote nach Preisregeln entwerfen, Einwände vorbereiten und E-Mails formulieren. Nutzen für Außendienst und Innendienst. Nicht für verbindliche Zusagen oder Rabatte ohne Freigabe.",
+      "version": "1.0.0",
+      "assistants": [
+        "vertrieb-nachbereitung",
+        "vertrieb-angebot",
+        "vertrieb-einwandbehandlung",
+        "email-profi"
+      ],
+      "apps": [],
+      "has_examples": true
     }
   ]
 }
