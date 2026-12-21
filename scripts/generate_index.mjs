@@ -98,6 +98,79 @@ export const APP_LOCAL_KEYS = [
 export const APP_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 // A skill library an assistant brings: the installation validates it fully before importing.
 const GITHUB_REPOSITORY = /^https:\/\/github\.com\/[A-Za-z0-9-]+\/[A-Za-z0-9._-]+(\/tree\/\S+)?$/;
+// Apps built in the App Studio with their own database. The structure is checked here; the server
+// enforces the limits (files, sizes, operations, migrations) and the SQL itself.
+export const VIBE_APP_FORMAT = 'vibe-app-v1';
+export const VIBE_FILE_EXTENSIONS = ['.svelte', '.js', '.css', '.json'];
+export const VIBE_MAX_FILES = 30;
+export const VIBE_MAX_SLOTS = 8;
+export const VIBE_SLOT_KEY = /^[a-z0-9_-]{1,40}$/;
+function vibeText(value, key, label) {
+	if (typeof value[key] !== 'string' || !strip(value[key]))
+		throw new Error(`${label}: "${key}" must be non-empty text`);
+}
+function vibeFilePath(path) {
+	if (typeof path !== 'string' || !path || path.startsWith('/') || path.includes('\\'))
+		return false;
+	if (path.split('/').some((part) => part === '' || part === '.' || part === '..')) return false;
+	return VIBE_FILE_EXTENSIONS.some((extension) => path.endsWith(extension));
+}
+function readVibeApp(template, id) {
+	const label = `apps/${id}`;
+	for (const key of ['name', 'version', 'description', 'category']) vibeText(template, key, label);
+	for (const key of APP_LOCAL_KEYS)
+		if (Object.hasOwn(template, key))
+			throw new Error(`${label}: "${key}" is not portable and not allowed in apps`);
+	const vibe = template.vibe_app;
+	if (!object(vibe)) throw new Error(`${label}: "vibe_app" must be an object`);
+	const files = vibe.files;
+	if (!object(files) || Object.keys(files).length === 0)
+		throw new Error(`${label}: vibe_app.files must be a non-empty object`);
+	if (Object.keys(files).length > VIBE_MAX_FILES)
+		throw new Error(`${label}: vibe_app.files has more than ${VIBE_MAX_FILES} files`);
+	for (const [path, content] of Object.entries(files)) {
+		if (!vibeFilePath(path))
+			throw new Error(`${label}: file path "${path}" must be relative, without "..", ending in .svelte, .js, .css or .json`);
+		if (typeof content !== 'string')
+			throw new Error(`${label}: file "${path}" must contain text`);
+	}
+	if (typeof vibe.entry !== 'string' || !vibe.entry.endsWith('.svelte') || !Object.hasOwn(files, vibe.entry))
+		throw new Error(`${label}: vibe_app.entry must be a .svelte file listed in files`);
+	if (!Array.isArray(template.migrations) || template.migrations.length === 0)
+		throw new Error(`${label}: "migrations" must be a non-empty array`);
+	const migrationIds = new Set();
+	for (const migration of template.migrations) {
+		if (!object(migration)) throw new Error(`${label}: every migration must be an object`);
+		for (const key of ['id', 'description', 'sql']) vibeText(migration, key, `${label}: migration`);
+		if (migrationIds.has(migration.id))
+			throw new Error(`${label}: migration id "${migration.id}" is used twice`);
+		migrationIds.add(migration.id);
+	}
+	if (vibe.capabilities !== undefined && !object(vibe.capabilities))
+		throw new Error(`${label}: vibe_app.capabilities must be an object`);
+	if (vibe.capabilities?.sql_connector === true)
+		throw new Error(`${label}: capabilities.sql_connector is not portable`);
+	if (vibe.brand_profile_id !== undefined && vibe.brand_profile_id !== '')
+		throw new Error(`${label}: brand_profile_id is not portable`);
+	const slots = vibe.knowledge_slots === undefined ? [] : vibe.knowledge_slots;
+	if (!Array.isArray(slots)) throw new Error(`${label}: knowledge_slots must be an array`);
+	if (slots.length > VIBE_MAX_SLOTS)
+		throw new Error(`${label}: at most ${VIBE_MAX_SLOTS} knowledge slots are allowed`);
+	for (const slot of slots) {
+		if (!object(slot) || typeof slot.key !== 'string' || !VIBE_SLOT_KEY.test(slot.key))
+			throw new Error(`${label}: every knowledge slot needs a key matching ${VIBE_SLOT_KEY}`);
+		if (slot.knowledge_base_id !== undefined && slot.knowledge_base_id !== null)
+			throw new Error(`${label}: knowledge slot "${slot.key}" must not be bound to a knowledge base`);
+	}
+	return {
+		id,
+		name: template.name,
+		description: template.description,
+		version: template.version,
+		category: template.category,
+		format: VIBE_APP_FORMAT
+	};
+}
 export function readApp(root, id) {
 	if (!APP_ID.test(id)) throw new Error(`app id "${id}" must be lowercase kebab-case`);
 	const path = join(root, 'apps', id, 'app.json');
@@ -105,6 +178,11 @@ export function readApp(root, id) {
 	const template = readJson(path);
 	if (!object(template) || template.id !== id)
 		throw new Error(`apps/${id}: "id" must equal the directory name`);
+	if (Object.hasOwn(template, 'format')) {
+		if (template.format !== VIBE_APP_FORMAT)
+			throw new Error(`apps/${id}: unsupported app format "${template.format}"`);
+		return readVibeApp(template, id);
+	}
 	for (const key of ['name', 'version', 'description'])
 		if (!truthy(template[key])) throw new Error(`apps/${id}: "${key}" is required`);
 	for (const key of APP_LOCAL_KEYS)

@@ -10,7 +10,7 @@
 		"email-profi",
 		"tabellen-analyst"
 	],
-	"apps": [],
+	"apps": ["team-calendar-deadlines", "knowledge-search-portal"],
 	"examples": {
 		"face": "Marketing",
 		"knowledge": {

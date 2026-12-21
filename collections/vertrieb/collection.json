@@ -9,7 +9,7 @@
 		"vertrieb-einwandbehandlung",
 		"email-profi"
 	],
-	"apps": [],
+	"apps": ["crm-deal-pipeline", "knowledge-search-portal"],
 	"examples": {
 		"face": "Vertrieb",
 		"knowledge": {

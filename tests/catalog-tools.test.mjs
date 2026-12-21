@@ -324,6 +324,115 @@ test('index lists the skill libraries an assistant brings and refuses other addr
 	}
 });
 
+const vibe = {
+	format: 'vibe-app-v1',
+	id: 'board',
+	name: 'Board',
+	version: '1.0.0',
+	category: 'Legal',
+	description: 'Zuständig für … Nutzen bei … Nicht für …',
+	tags: ['Kanzlei'],
+	vibe_app: {
+		mode: 'vibe',
+		entry: 'App.svelte',
+		files: { 'App.svelte': '<p>Hi</p>', 'lib/helpers.js': 'export const a = 1;' },
+		operations: {},
+		capabilities: { knowledge_bases: false, sql_connector: false },
+		brand_profile_id: '',
+		knowledge_slots: [{ key: 'primary', label: 'Wissen', knowledge_base_id: null }]
+	},
+	migrations: [{ id: '001', description: 'Tabelle', sql: 'CREATE TABLE t (id INTEGER);' }]
+};
+
+function vibeApp(t, change = {}, vibeChange = {}) {
+	const root = fixture(t);
+	write(
+		root,
+		'apps/board/app.json',
+		JSON.stringify({ ...vibe, ...change, vibe_app: { ...vibe.vibe_app, ...vibeChange } })
+	);
+	return root;
+}
+
+test('index lists a vibe app with its format and leaves legacy app entries unchanged', (t) => {
+	const root = vibeApp(t);
+	write(root, 'apps/notary/app.json', JSON.stringify(app));
+	const result = generateIndex(root);
+	assert.deepEqual(result.apps, [
+		{
+			id: 'board',
+			name: 'Board',
+			description: vibe.description,
+			version: '1.0.0',
+			category: 'Legal',
+			format: 'vibe-app-v1'
+		},
+		{
+			id: 'notary',
+			name: 'Notary',
+			description: 'Property purchases',
+			version: '1.0.0',
+			category: 'Legal'
+		}
+	]);
+	assert.equal(Object.hasOwn(result.apps[1], 'format'), false);
+});
+
+test('index refuses vibe apps that are unknown, malformed or not portable', (t) => {
+	const many = Object.fromEntries(
+		Array.from({ length: 31 }, (_, index) => [`f${index}.js`, 'x'])
+	);
+	const slot = (extra) => ({ knowledge_slots: [{ key: 'primary', ...extra }] });
+	for (const [change, vibeChange] of [
+		[{ format: 'vibe-app-v2' }, {}],
+		[{ format: undefined, id: 'board' }, {}],
+		[{ id: 'other' }, {}],
+		[{ category: '' }, {}],
+		[{ name: '' }, {}],
+		[{ migrations: [] }, {}],
+		[{ migrations: [{ id: '001', description: 'x', sql: '' }] }, {}],
+		[{ access_grants: [] }, {}],
+		[{}, { entry: 'Missing.svelte' }],
+		[{}, { entry: 'lib/helpers.js' }],
+		[{}, { files: {} }],
+		[{}, { files: { 'App.svelte': 'x', '../evil.js': 'x' } }],
+		[{}, { files: { 'App.svelte': 'x', '/abs.js': 'x' } }],
+		[{}, { files: { 'App.svelte': 'x', 'run.sh': 'x' } }],
+		[{}, { files: { ...many, 'App.svelte': 'x' } }],
+		[{}, { capabilities: { sql_connector: true } }],
+		[{}, { brand_profile_id: 'brand-1' }],
+		[{}, slot({ knowledge_base_id: 'kb-1' })],
+		[{}, { knowledge_slots: [{ key: 'Bad Key' }] }],
+		[{}, { knowledge_slots: Array.from({ length: 9 }, (_, index) => ({ key: `s${index}` })) }]
+	]) {
+		const root = vibeApp(t, change, vibeChange);
+		write(root, 'index.json', 'previous');
+		assert.throws(() => generateIndex(root), undefined, JSON.stringify([change, vibeChange]));
+		assert.equal(readFileSync(join(root, 'index.json'), 'utf8'), 'previous');
+	}
+});
+
+test('a collection may list a vibe app', (t) => {
+	const root = vibeApp(t);
+	write(
+		root,
+		'assistants/notar/assistant.json',
+		JSON.stringify({
+			id: 'notar',
+			name: 'Notar',
+			description: 'Helper',
+			version: '1',
+			system_prompt: 'Help'
+		})
+	);
+	write(
+		root,
+		'collections/kanzlei/collection.json',
+		JSON.stringify({ ...collection, apps: ['board'], examples: undefined })
+	);
+	assert.deepEqual(generateIndex(root).collections[0].apps, ['board']);
+});
+
 const collection = {
 	id: 'kanzlei',
 	name: 'Kanzlei',

@@ -4,7 +4,7 @@
 	"version": "1.0.0",
 	"description": "Zuständig für Dokumentation, Organisation und verständliche Kommunikation in Praxis und Klinik: Arztbriefe entwerfen, Patienteninformationen in einfacher Sprache schreiben, Fragen zu Hygieneplan und Praxisablauf beantworten. Nutzen für Praxisteam und Leitung. Nicht für Diagnosen, Dosierungen oder Behandlungsempfehlungen.",
 	"assistants": ["praxis-arztbrief", "praxis-patienteninfo", "praxis-organisation"],
-	"apps": [],
+	"apps": ["knowledge-search-portal"],
 	"examples": {
 		"face": "Medizin",
 		"knowledge": {

@@ -150,6 +150,42 @@ installation-local keys (`access_grants`, `exported_at`, `source_project_id`,
 included: publish only sample data, never client data. Bump `version` when you
 replace an app.
 
+### Vibe apps (`"format": "vibe-app-v1"`)
+
+A second app format carries an app built in the App Studio with its own
+database. `app.json` has a top-level `"format": "vibe-app-v1"`, `id` (equal to
+the directory), `name`, `version`, `description`, `category`, optional `tags`,
+a `vibe_app` object and `migrations`:
+
+- `vibe_app.files` maps relative paths (`.svelte`, `.js`, `.css`, `.json`) to
+  source text; `vibe_app.entry` is one of them and ends in `.svelte`.
+  `vibe_app.operations` are the named, parameterised SQL statements the app may
+  run; `vibe_app.capabilities`, `brand_profile_id` and `knowledge_slots` complete
+  the shape.
+- `migrations` is a non-empty list of `{id, description, sql}` that create the
+  schema. They contain no seed rows and no real names.
+
+`index.json` lists such an app like a legacy app (`id`, `name`, `description`,
+`version`, `category`) plus `"format": "vibe-app-v1"`; legacy entries have no
+`format` key. Any other `format` value is refused.
+
+Generator-enforced (structure and portability): the keys and non-empty texts
+above, `entry` in `files`, safe relative file paths with the allowed
+extensions and at most 30 files, a non-empty `migrations` list with unique
+ids, no `capabilities.sql_connector`, `brand_profile_id` absent or empty, at
+most 8 `knowledge_slots` whose `key` matches `^[a-z0-9_-]{1,40}$` and whose
+`knowledge_base_id` is absent or `null`.
+
+Server-enforced when the app is installed (not checked here): at most 30
+files, 200 KiB per file and 600 KiB in total, 64 operations, 8 knowledge slots
+and 20 migrations, plus the SQL, parameters and access rules themselves.
+
+A collection may list such apps in its `apps`, and one app may be listed by
+several collections (the server keeps one copy). On a demo instance, a
+collection install with example documents binds the knowledge slot `primary`
+of its apps to the collection's example knowledge base; on any other
+installation slots stay unbound.
+
 ## Collections
 
 A collection is a named set of assistants and apps for one target group (law

@@ -8,7 +8,7 @@
 		"kanzlei-fristen-schreiben",
 		"kanzlei-mandatsaufnahme"
 	],
-	"apps": [],
+	"apps": ["matter-deadline-board", "knowledge-search-portal"],
 	"examples": {
 		"face": "Recht",
 		"knowledge": {
