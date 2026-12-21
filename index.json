@@ -448,7 +448,7 @@
     {
       "id": "crm-deal-pipeline",
       "name": "CRM & Deal-Pipeline",
-      "description": "Zuständig für Kundenkonten, Verkaufschancen je Phase, Wiedervorlagedaten und Pipeline-Übersicht in den Markenfarben Ihrer Instanz. Speichert Firmennamen, optionale Ansprechpersonen, Deal-Bezeichnungen, Beträge und Wiedervorlagedaten in der isolierten App-Datenbank (über Datenexport und Kontolöschung abgedeckt). Nutzen im B2B-Vertrieb für Außendienst und Innendienst. Nicht für verbindliche Angebotsfreigaben, Rabatte oder die Abrechnung.",
+      "description": "Zuständig für Kundenkonten, Verkaufschancen je Phase, Wiedervorlagedaten und Pipeline-Übersicht in den Markenfarben Ihrer Instanz. Speichert Firmennamen, optionale Ansprechpersonen, Deal-Bezeichnungen, Beträge, Wiedervorlagedaten und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank (über Datenexport und Kontolöschung abgedeckt; alle Schreibberechtigten können Einträge bearbeiten oder löschen). Nutzen im B2B-Vertrieb für Außendienst und Innendienst. Nicht für verbindliche Angebotsfreigaben, Rabatte oder die Abrechnung.",
       "version": "1.0.0",
       "category": "Sales",
       "format": "vibe-app-v1"
@@ -464,7 +464,7 @@
     {
       "id": "matter-deadline-board",
       "name": "Akten- und Fristenboard",
-      "description": "Zuständig für die Übersicht über Akten, Fristen, Wiedervorlagen und Gerichtstermine mit Überfälligkeitsliste und Erledigungsprotokoll. Nutzen bei der laufenden Fristen- und Mandatsorganisation im Kanzleiteam. Nicht für die verbindliche Fristberechnung im Einzelfall oder als Ersatz für das gerichtliche Fristenbuch.",
+      "description": "Zuständig für die Übersicht über Akten, Fristen, Wiedervorlagen und Gerichtstermine mit Überfälligkeitsliste und Erledigungsprotokoll. Speichert Aktenzeichen, Mandatsbezeichnung, Fristdaten sowie Ersteller- und Erledigungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank (über Datenexport und Kontolöschung abgedeckt; alle Schreibberechtigten können Einträge bearbeiten oder löschen). Nutzen bei der laufenden Fristen- und Mandatsorganisation im Kanzleiteam. Nicht für die verbindliche Fristberechnung im Einzelfall oder als Ersatz für das gerichtliche Fristenbuch.",
       "version": "1.0.0",
       "category": "Legal",
       "format": "vibe-app-v1"
@@ -486,7 +486,7 @@
     {
       "id": "team-calendar-deadlines",
       "name": "Redaktions- und Kampagnenkalender",
-      "description": "Zuständig für die Monatsplanung von Kampagnen, Redaktionsbeiträgen, Meilensteinen und Terminen im Team. Nutzen für Marketing- und Projektteams zur gemeinsamen Terminübersicht. Nicht für das automatische Ausspielen oder Veröffentlichen auf externen Kanälen.",
+      "description": "Zuständig für die Monatsplanung von Kampagnen, Redaktionsbeiträgen, Meilensteinen und Terminen im Team. Speichert Titel, Datum, Kategorie, Notizen und Erstellernamen als gemeinsame Teamdaten in der isolierten App-Datenbank (über Datenexport und Kontolöschung abgedeckt; alle Schreibberechtigten können Einträge bearbeiten oder löschen). Nutzen für Marketing- und Projektteams zur gemeinsamen Terminübersicht. Nicht für das automatische Ausspielen oder Veröffentlichen auf externen Kanälen.",
       "version": "1.0.0",
       "category": "Marketing",
       "format": "vibe-app-v1"
