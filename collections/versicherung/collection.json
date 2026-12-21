@@ -1,14 +1,14 @@
 {
 	"id": "versicherung",
 	"name": "Versicherung",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"description": "Zuständig für die Vorbereitung in Schaden und Kundenservice: Schadenmeldungen den Bedingungen zuordnen und nachrechnen, Bedingungswortlaut erklären, Kundenschreiben entwerfen. Nutzen für Sachbearbeitung, Teamleitung und Kundenservice. Nicht für die Leistungsentscheidung, die immer ein Mensch trifft.",
 	"assistants": [
 		"versicherung-schadenpruefung",
 		"versicherung-bedingungen",
 		"versicherung-kundenschreiben"
 	],
-	"apps": ["knowledge-search-portal"],
+	"apps": ["versicherung-schadenpipeline", "knowledge-search-portal"],
 	"examples": {
 		"face": "Versicherung",
 		"knowledge": {

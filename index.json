@@ -454,6 +454,14 @@
       "format": "vibe-app-v1"
     },
     {
+      "id": "it-service-onboarding",
+      "name": "IT-Ein-/Austritt & Change-Log",
+      "description": "Zuständig für Ein- und Austritts-Checklisten sowie ein Change- und Störungsprotokoll im IT-Betrieb. Nutzen für IT-Teams und Service Desks zur strukturierten Nachverfolgung; nicht zum Speichern von Passwörtern, Schlüsseln oder Lizenz-Secrets. Speichert Mitarbeitendennamen, Ein-/Austrittsdaten, Checklistenpunkte, Change-Einträge und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
+      "version": "1.0.0",
+      "category": "IT",
+      "format": "vibe-app-v1"
+    },
+    {
       "id": "knowledge-search-portal",
       "name": "Wissens-Suchportal",
       "description": "Zuständig für die Volltext- und Dokumentensuche über Ihre freigegebenen Wissensdatenbanken mit Lesemodus und persönlichen Lesezeichen. Nutzen für Teams zum schnellen Nachschlagen von Handbüchern und Richtlinien; nicht zum Bearbeiten von Dokumenten. Speichert persönliche Lesezeichen je Benutzerkonto in der isolierten App-Datenbank.",
@@ -477,6 +485,30 @@
       "category": "Legal"
     },
     {
+      "id": "notes-wiki-workspace",
+      "name": "Notizen- & Wiki-Arbeitsbereich",
+      "description": "Zuständig für vernetzte Markdown-Notizen mit Ordnern, Schlagwörtern, [[Wiki-Links]], automatischen Backlinks und Volltextsuche. Nutzen für Einzelpersonen und Teams als strukturiertes Wissens-Wiki; nicht für freigabepflichtige Dokumente mit Revisionshistorie. Speichert Notiztitel, Ordner, Schlagwörter, Markdown-Texte und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
+      "version": "1.0.0",
+      "category": "Knowledge",
+      "format": "vibe-app-v1"
+    },
+    {
+      "id": "praxis-aufgabenboard",
+      "name": "Praxis-Aufgaben- & QM-Board",
+      "description": "Zuständig für Praxisorganisation, Hygieneplan-Prüfungen, wiederkehrende Pflichten und Teambesprechungen. Nutzen für Praxisteams zur internen Qualitäts- und Ablaufsteuerung; nicht für Patientendaten, Befunde oder Behandlungsdokumentation. Speichert Aufgabentitel, Kategorie, Fälligkeitsdaten, Hinweise ohne Patientendaten und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
+      "version": "1.0.0",
+      "category": "Healthcare",
+      "format": "vibe-app-v1"
+    },
+    {
+      "id": "project-kanban",
+      "name": "Projekt- & Kanban-Board",
+      "description": "Zuständig für die Planung von Projekten und Aufgaben über Backlog, In Arbeit, Prüfung und Erledigt mit Prioritäten, Verantwortlichen und Fälligkeitsdaten. Nutzen für Projekt- und Fachteams zur laufenden Aufgabensteuerung; nicht für Zeiterfassung oder Budgetabrechnung. Speichert Projektnamen, Aufgaben, Verantwortliche, Fälligkeitsdaten und Erstellernamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
+      "version": "1.0.0",
+      "category": "Productivity",
+      "format": "vibe-app-v1"
+    },
+    {
       "id": "steuerkanzlei-pruefplattform",
       "name": "Tax firm: Plausibility & review platform",
       "description": "Run plausibility checks on your own tax, accounting, payroll and year-end data: saved check rules and prior-year comparisons flag the anomalies, the assistant drafts a review note with the triggering rule and the numbers, and the professional decision stays with your team.",
@@ -492,6 +524,14 @@
       "format": "vibe-app-v1"
     },
     {
+      "id": "versicherung-schadenpipeline",
+      "name": "Schaden- & Leistungs-Pipeline",
+      "description": "Zuständig für die strukturierte Aufnahme von Sachschäden, fehlende Unterlagen, Triage-Phasen und die dokumentierte menschliche Entscheidung. Nutzen in der Sachbearbeitung von Versicherungen; nicht für automatisierte Auszahlungen, Gesundheitsdaten oder Bankverbindungen. Speichert interne Vorgangsreferenz, Anspruchssteller-Namen, Status, Unterlagenstatus, Entscheidungsvermerk und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
+      "version": "1.0.0",
+      "category": "Insurance",
+      "format": "vibe-app-v1"
+    },
+    {
       "id": "wissens-flywheel",
       "name": "Wissens-Flywheel",
       "description": "Macht aus echten Fragen eine bessere Wissensbasis: Das Anfrageprotokoll wird zu gebündelten Lücken, jede Lücke zu genau einer Maßnahme auf genau einem Weg (Inhalt oder Regel), und nichts geht ohne namentliche Freigabe live.",
@@ -504,13 +544,14 @@
       "id": "it-service",
       "name": "IT-Service",
       "description": "Zuständig für den Service-Desk und den Systembetrieb: Störungen anhand von Runbooks und Eskalationsmatrix bearbeiten, Incident-Berichte und Change-Anträge entwerfen, Ein- und Austritte vorbereiten. Nutzen für IT-Teams und Rufbereitschaft. Nicht für den Zugriff auf Systeme oder Freigaben.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "assistants": [
         "it-service-servicedesk",
         "it-service-incident-change",
         "it-service-ein-austritt"
       ],
       "apps": [
+        "it-service-onboarding",
         "knowledge-search-portal"
       ],
       "has_examples": true
@@ -553,13 +594,14 @@
       "id": "praxis",
       "name": "Praxis und Klinik",
       "description": "Zuständig für Dokumentation, Organisation und verständliche Kommunikation in Praxis und Klinik: Arztbriefe entwerfen, Patienteninformationen in einfacher Sprache schreiben, Fragen zu Hygieneplan und Praxisablauf beantworten. Nutzen für Praxisteam und Leitung. Nicht für Diagnosen, Dosierungen oder Behandlungsempfehlungen.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "assistants": [
         "praxis-arztbrief",
         "praxis-patienteninfo",
         "praxis-organisation"
       ],
       "apps": [
+        "praxis-aufgabenboard",
         "knowledge-search-portal"
       ],
       "has_examples": true
@@ -568,13 +610,14 @@
       "id": "versicherung",
       "name": "Versicherung",
       "description": "Zuständig für die Vorbereitung in Schaden und Kundenservice: Schadenmeldungen den Bedingungen zuordnen und nachrechnen, Bedingungswortlaut erklären, Kundenschreiben entwerfen. Nutzen für Sachbearbeitung, Teamleitung und Kundenservice. Nicht für die Leistungsentscheidung, die immer ein Mensch trifft.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "assistants": [
         "versicherung-schadenpruefung",
         "versicherung-bedingungen",
         "versicherung-kundenschreiben"
       ],
       "apps": [
+        "versicherung-schadenpipeline",
         "knowledge-search-portal"
       ],
       "has_examples": true

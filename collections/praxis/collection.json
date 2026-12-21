@@ -1,10 +1,10 @@
 {
 	"id": "praxis",
 	"name": "Praxis und Klinik",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"description": "Zuständig für Dokumentation, Organisation und verständliche Kommunikation in Praxis und Klinik: Arztbriefe entwerfen, Patienteninformationen in einfacher Sprache schreiben, Fragen zu Hygieneplan und Praxisablauf beantworten. Nutzen für Praxisteam und Leitung. Nicht für Diagnosen, Dosierungen oder Behandlungsempfehlungen.",
 	"assistants": ["praxis-arztbrief", "praxis-patienteninfo", "praxis-organisation"],
-	"apps": ["knowledge-search-portal"],
+	"apps": ["praxis-aufgabenboard", "knowledge-search-portal"],
 	"examples": {
 		"face": "Medizin",
 		"knowledge": {
