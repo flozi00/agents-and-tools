@@ -223,9 +223,10 @@ Enforced by `generate_index.mjs` (the index is not written when one fails):
   each with a non-empty `examples/<name>.md` of at most 1 MiB.
   `examples.knowledge.assistants` is a non-empty subset of the collection's
   `assistants`.
-- The literal placeholder company name “Beispielgruppe” appears nowhere in
-  `examples.face`, the knowledge name or description, or any example document;
-  only the tokens stand for it.
+- The fictional company is called “imaginary-part”; the server replaces
+  `{{company}}` with it. The literal name (compared case-insensitively) appears
+  nowhere in `examples.face`, the knowledge name or description, or any example
+  document; only the tokens stand for it.
 - `index.json` lists each collection as `id`, `name`, `description`, `version`,
   `assistants`, `apps` and `has_examples`.
 

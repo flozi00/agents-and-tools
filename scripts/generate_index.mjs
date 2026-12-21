@@ -212,11 +212,11 @@ export const COLLECTION_KEYS = [
 ];
 export const COLLECTION_EXAMPLES_KEYS = ['face', 'knowledge'];
 export const COLLECTION_KNOWLEDGE_KEYS = ['name', 'description', 'documents', 'assistants'];
-// The server's limits for the example knowledge base, and the placeholder company name that only
+// The server's limits for the example knowledge base, and the fictional company name that only
 // the tokens may stand for (the installer replaces them).
 export const COLLECTION_MAX_DOCUMENTS = 12;
 export const COLLECTION_MAX_DOCUMENT_BYTES = 1024 * 1024;
-export const COLLECTION_PLACEHOLDER_COMPANY = 'Beispielgruppe';
+export const COLLECTION_COMPANY_NAME = 'imaginary-part';
 function collectionKeys(value, allowed, label, optional = []) {
 	if (!object(value)) throw new Error(`${label} must be an object`);
 	for (const key of Object.keys(value))
@@ -226,8 +226,8 @@ function collectionKeys(value, allowed, label, optional = []) {
 			throw new Error(`${label}: "${key}" is required`);
 }
 function collectionNoPlaceholder(text, where) {
-	if (text.includes(COLLECTION_PLACEHOLDER_COMPANY))
-		throw new Error(`${where} names "${COLLECTION_PLACEHOLDER_COMPANY}": use the tokens only`);
+	if (text.toLowerCase().includes(COLLECTION_COMPANY_NAME))
+		throw new Error(`${where} names "${COLLECTION_COMPANY_NAME}": use the tokens only`);
 }
 function collectionText(value, key, label) {
 	if (typeof value[key] !== 'string' || !strip(value[key]))

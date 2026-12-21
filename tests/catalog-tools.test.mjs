@@ -572,15 +572,15 @@ test('index enforces the server limits and the placeholder company name for exam
 	write(exact, 'collections/kanzlei/examples/playbook.md', 'a'.repeat(1024 * 1024));
 	assert.equal(generateIndex(exact).collections.length, 1);
 	for (const change of [
-		{ examples: { ...collection.examples, face: 'Beispielgruppe' } },
-		knowledge({ name: 'Wissen Beispielgruppe' }),
-		knowledge({ description: 'Unterlagen der Beispielgruppe.' })
+		{ examples: { ...collection.examples, face: 'imaginary-part' } },
+		knowledge({ name: 'Wissen Imaginary-Part' }),
+		knowledge({ description: 'Unterlagen der imaginary-part.' })
 	]) {
-		assert.throws(() => generateIndex(collectionFixture(t, change)), /Beispielgruppe/);
+		assert.throws(() => generateIndex(collectionFixture(t, change)), /imaginary-part/);
 	}
 	const named = collectionFixture(t);
-	write(named, 'collections/kanzlei/examples/playbook.md', '# Playbook der Beispielgruppe\n');
-	assert.throws(() => generateIndex(named), /Beispielgruppe/);
+	write(named, 'collections/kanzlei/examples/playbook.md', '# Playbook der IMAGINARY-PART\n');
+	assert.throws(() => generateIndex(named), /imaginary-part/);
 });
 
 test('the committed index equals what the generator writes for the committed catalog', (t) => {
