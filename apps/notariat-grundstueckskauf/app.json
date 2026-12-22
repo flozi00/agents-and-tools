@@ -325,16 +325,17 @@
 								"operator": "is_not_empty"
 							},
 							{
+								"field": "value:fehlende_angaben",
+								"operator": "is_empty"
+							},
+							{
 								"field": "status",
 								"operator": "equals",
 								"value": "Prüfung"
 							}
 						],
 						"patch": {
-							"status": "Vorprüfung",
-							"values": {
-								"fehlende_angaben": ""
-							}
+							"status": "Vorprüfung"
 						}
 					},
 					{
@@ -1117,7 +1118,7 @@
 				"eigentuemer": "Erika Beispiel",
 				"abteilung_2": "Keine Eintragungen",
 				"abteilung_3": "Lfd. Nr. 1: Grundschuld 180.000 € für die Beispielbank eG",
-				"auszug_vom": 1787875200
+				"auszug_vom": 1794528000
 			}
 		},
 		{
@@ -1159,7 +1160,7 @@
 			"record_type_key": "vorgang",
 			"title": "Kaufvertrag Lindenstraße 12",
 			"status": "Vollzug",
-			"date": 1790640000,
+			"date": 1797292800,
 			"values": {
 				"aktenzeichen": "N-2026-0412",
 				"urkundennummer": "UVZ 1834/2026",
@@ -1208,7 +1209,7 @@
 			"record_type_key": "vollzugsschritt",
 			"title": "Veräußerungsanzeige an das Finanzamt",
 			"status": "Erledigt",
-			"date": 1790812800,
+			"date": 1797465600,
 			"values": {
 				"vorgang": {
 					"record_key": "vorgang-linden"
@@ -1224,7 +1225,7 @@
 			"record_type_key": "vollzugsschritt",
 			"title": "Eintragung der Auflassungsvormerkung",
 			"status": "Eingegangen",
-			"date": 1791244800,
+			"date": 1797897600,
 			"values": {
 				"vorgang": {
 					"record_key": "vorgang-linden"
@@ -1240,7 +1241,7 @@
 			"record_type_key": "vollzugsschritt",
 			"title": "Negativzeugnis zum Vorkaufsrecht",
 			"status": "Angefordert",
-			"date": 1792454400,
+			"date": 1799107200,
 			"values": {
 				"vorgang": {
 					"record_key": "vorgang-linden"
@@ -1256,7 +1257,7 @@
 			"record_type_key": "vollzugsschritt",
 			"title": "Löschungsbewilligung Beispielbank",
 			"status": "Angefordert",
-			"date": 1791936000,
+			"date": 1798588800,
 			"values": {
 				"vorgang": {
 					"record_key": "vorgang-linden"
@@ -1274,7 +1275,7 @@
 			"record_type_key": "vollzugsschritt",
 			"title": "Unbedenklichkeitsbescheinigung abwarten",
 			"status": "Offen",
-			"date": 1793577600,
+			"date": 1800230400,
 			"values": {
 				"vorgang": {
 					"record_key": "vorgang-linden"
@@ -1290,7 +1291,7 @@
 			"record_type_key": "vollzugsschritt",
 			"title": "Fälligkeitsmitteilung an den Käufer",
 			"status": "Offen",
-			"date": 1792713600,
+			"date": 1799366400,
 			"values": {
 				"vorgang": {
 					"record_key": "vorgang-linden"
@@ -1306,10 +1307,10 @@
 			"record_type_key": "eingang",
 			"title": "Makler-E-Mail: Am Hang 3",
 			"status": "Verarbeitet",
-			"date": 1791158400,
+			"date": 1797811200,
 			"values": {
 				"quelle": "E-Mail",
-				"angaben": "Guten Tag, anbei die Daten für den Verkauf Am Hang 3: Verkäufer Familie Beispiel, Käufer Herr Muster, Kaufpreis 249.000 €. Termin wäre Ende Oktober gewünscht. Viele Grüße, Beispiel Immobilien",
+				"angaben": "Guten Tag, anbei die Daten für den Verkauf Am Hang 3: Verkäufer Familie Beispiel, Käufer Herr Muster, Kaufpreis 249.000 €. Termin wäre Ende Januar gewünscht. Viele Grüße, Beispiel Immobilien",
 				"vorgang": {
 					"record_key": "vorgang-am-hang"
 				}
@@ -1346,5 +1347,5 @@
 			}
 		}
 	],
-	"version": "1.0.0"
+	"version": "1.1.0"
 }

@@ -449,7 +449,7 @@
       "id": "crm-deal-pipeline",
       "name": "CRM & Deal-Pipeline",
       "description": "Zuständig für Kundenkonten, Verkaufschancen je Phase, Wiedervorlagedaten und Pipeline-Übersicht in Ihren Markenfarben. Nutzen im B2B-Vertrieb für Außen- und Innendienst; nicht für verbindliche Angebotsfreigaben oder Rabatte. Speichert Firmennamen, Ansprechpersonen, Deals und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "Sales",
       "format": "vibe-app-v1"
     },
@@ -457,15 +457,15 @@
       "id": "it-service-onboarding",
       "name": "IT-Ein-/Austritt & Change-Log",
       "description": "Zuständig für Ein- und Austritts-Checklisten sowie ein Change- und Störungsprotokoll im IT-Betrieb. Nutzen für IT-Teams und Service Desks zur strukturierten Nachverfolgung; nicht zum Speichern von Passwörtern, Schlüsseln oder Lizenz-Secrets. Speichert Mitarbeitendennamen, Ein-/Austrittsdaten, Checklistenpunkte, Change-Einträge und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "IT",
       "format": "vibe-app-v1"
     },
     {
       "id": "knowledge-search-portal",
       "name": "Wissens-Suchportal",
-      "description": "Zuständig für die Volltext- und Dokumentensuche über Ihre freigegebenen Wissensdatenbanken mit Lesemodus und persönlichen Lesezeichen. Nutzen für Teams zum schnellen Nachschlagen von Handbüchern und Richtlinien; nicht zum Bearbeiten von Dokumenten. Speichert persönliche Lesezeichen je Benutzerkonto in der isolierten App-Datenbank.",
-      "version": "1.0.0",
+      "description": "Zuständig für die Volltext- und Dokumentensuche über Ihre freigegebenen Wissensdatenbanken mit Lesemodus und Lesezeichen. Nutzen für Teams zum schnellen Nachschlagen von Handbüchern und Richtlinien; nicht zum Bearbeiten von Dokumenten. Speichert Lesezeichen je Benutzerkonto in der App-Datenbank. Lesezeichen sind nicht vertraulich: Wer die App nutzen darf, kann die App-Daten technisch lesen.",
+      "version": "1.1.0",
       "category": "Knowledge",
       "format": "vibe-app-v1"
     },
@@ -473,7 +473,7 @@
       "id": "matter-deadline-board",
       "name": "Akten- und Fristenboard",
       "description": "Zuständig für Akten, Fristen, Wiedervorlagen und Gerichtstermine mit Überfälligkeitsliste und Erledigungsprotokoll. Nutzen bei der laufenden Fristen- und Mandatsorganisation im Team; nicht für die verbindliche Fristberechnung im Einzelfall. Speichert Aktendaten, Fristen und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "Legal",
       "format": "vibe-app-v1"
     },
@@ -481,14 +481,14 @@
       "id": "notariat-grundstueckskauf",
       "name": "Notary: Property Purchase",
       "description": "Run notarial property purchases from intake to transfer of ownership: an agent reads client and broker data, lists missing details, fills the contract template and watches every completion deadline.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "Legal"
     },
     {
       "id": "notes-wiki-workspace",
       "name": "Notizen- & Wiki-Arbeitsbereich",
       "description": "Zuständig für vernetzte Markdown-Notizen mit Ordnern, Schlagwörtern, [[Wiki-Links]], automatischen Backlinks und Volltextsuche. Nutzen für Einzelpersonen und Teams als strukturiertes Wissens-Wiki; nicht für freigabepflichtige Dokumente mit Revisionshistorie. Speichert Notiztitel, Ordner, Schlagwörter, Markdown-Texte und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "Knowledge",
       "format": "vibe-app-v1"
     },
@@ -496,7 +496,7 @@
       "id": "praxis-aufgabenboard",
       "name": "Praxis-Aufgaben- & QM-Board",
       "description": "Zuständig für Praxisorganisation, Hygieneplan-Prüfungen, wiederkehrende Pflichten und Teambesprechungen. Nutzen für Praxisteams zur internen Qualitäts- und Ablaufsteuerung; nicht für Patientendaten, Befunde oder Behandlungsdokumentation. Speichert Aufgabentitel, Kategorie, Fälligkeitsdaten, Hinweise ohne Patientendaten und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "Healthcare",
       "format": "vibe-app-v1"
     },
@@ -504,22 +504,22 @@
       "id": "project-kanban",
       "name": "Projekt- & Kanban-Board",
       "description": "Zuständig für die Planung von Projekten und Aufgaben über Backlog, In Arbeit, Prüfung und Erledigt mit Prioritäten, Verantwortlichen und Fälligkeitsdaten. Nutzen für Projekt- und Fachteams zur laufenden Aufgabensteuerung; nicht für Zeiterfassung oder Budgetabrechnung. Speichert Projektnamen, Aufgaben, Verantwortliche, Fälligkeitsdaten und Erstellernamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "Productivity",
       "format": "vibe-app-v1"
     },
     {
       "id": "steuerkanzlei-pruefplattform",
       "name": "Tax firm: Plausibility & review platform",
-      "description": "Run plausibility checks on your own tax, accounting, payroll and year-end data: saved check rules and prior-year comparisons flag the anomalies, the assistant drafts a review note with the triggering rule and the numbers, and the professional decision stays with your team.",
-      "version": "1.0.0",
+      "description": "Organise manual plausibility reviews of your own tax, accounting, payroll and year-end data: record check rules as a checklist, log each finding with the rule and the numbers, and track its review status. The app does not run the checks itself; the professional assessment stays with your team.",
+      "version": "1.1.0",
       "category": "Tax"
     },
     {
       "id": "team-calendar-deadlines",
       "name": "Redaktions- und Kampagnenkalender",
       "description": "Zuständig für die Monatsplanung von Kampagnen, Redaktionsbeiträgen, Meilensteinen und Terminen im Team. Nutzen für Marketing- und Projektteams; nicht für das automatische Veröffentlichen auf externen Kanälen. Speichert Titel, Datum, Kategorie, Notizen und Erstellernamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "Marketing",
       "format": "vibe-app-v1"
     },
@@ -527,15 +527,15 @@
       "id": "versicherung-schadenpipeline",
       "name": "Schaden- & Leistungs-Pipeline",
       "description": "Zuständig für die strukturierte Aufnahme von Sachschäden, fehlende Unterlagen, Triage-Phasen und die dokumentierte menschliche Entscheidung. Nutzen in der Sachbearbeitung von Versicherungen; nicht für automatisierte Auszahlungen, Gesundheitsdaten oder Bankverbindungen. Speichert interne Vorgangsreferenz, Anspruchssteller-Namen, Status, Unterlagenstatus, Entscheidungsvermerk und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "Insurance",
       "format": "vibe-app-v1"
     },
     {
       "id": "wissens-flywheel",
       "name": "Wissens-Flywheel",
-      "description": "Macht aus echten Fragen eine bessere Wissensbasis: Das Anfrageprotokoll wird zu gebündelten Lücken, jede Lücke zu genau einer Maßnahme auf genau einem Weg (Inhalt oder Regel), und nichts geht ohne namentliche Freigabe live.",
-      "version": "1.0.0",
+      "description": "Macht aus echten Fragen eine bessere Wissensbasis: Das Anfrageprotokoll wird zu gebündelten Lücken, jede Lücke zu genau einer Maßnahme auf genau einem Weg (Inhalt oder Regel), und freigegeben wird mit eingetragenem Namen und Datum.",
+      "version": "1.1.0",
       "category": "Knowledge"
     }
   ],

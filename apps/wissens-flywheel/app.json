@@ -1,7 +1,7 @@
 {
 	"id": "wissens-flywheel",
 	"name": "Wissens-Flywheel",
-	"description": "Macht aus echten Fragen eine bessere Wissensbasis: Das Anfrageprotokoll wird zu gebündelten Lücken, jede Lücke zu genau einer Maßnahme auf genau einem Weg (Inhalt oder Regel), und nichts geht ohne namentliche Freigabe live.",
+	"description": "Macht aus echten Fragen eine bessere Wissensbasis: Das Anfrageprotokoll wird zu gebündelten Lücken, jede Lücke zu genau einer Maßnahme auf genau einem Weg (Inhalt oder Regel), und freigegeben wird mit eingetragenem Namen und Datum.",
 	"category": "Knowledge",
 	"schema_version": 1,
 	"tags": ["Wissensassistent", "Wissensmanagement", "Human in the Loop", "AI-ready"],
@@ -9,7 +9,7 @@
 		"Fragen aus dem Anfrageprotokoll erfassen und einordnen: beantwortet, schwach beantwortet, nicht beantwortet, außerhalb des Auftrags",
 		"Lücken nach Absicht bündeln, mit Häufigkeit, Ursache und Priorität",
 		"Genau ein Weg je Maßnahme: Inhalt (Ingestion) oder Regel (Prompt)",
-		"Freigabe durch eine benannte Person, mit Datum und Nachweis am Datensatz",
+		"Freigabe erst, wenn Name und Datum an der Lücke eingetragen sind (manuell)",
 		"Kennzahlen: offene Lücken, Lücken ohne Maßnahme, Freigaben, nicht beantwortete Fragen",
 		"Verteilung nach Ursache, Priorität und Fragekategorie",
 		"Wöchentlicher Durchlauf als Automatisierung mit Entscheidungsfragen"
@@ -17,7 +17,7 @@
 	"outcomes": [
 		"Eine Frage aus dem Kanal wird zu einer Lücke mit Ursache und Häufigkeit — nicht zu einer Vermutung",
 		"Jede Lücke hat genau eine Maßnahme und eine verantwortliche Person",
-		"Nichts geht ohne namentliche Freigabe live; wer freigegeben hat, steht am Datensatz",
+		"Die Aktion „Freigeben“ erscheint erst, wenn Freigebende Person und Datum eingetragen sind",
 		"Der nächste Durchlauf misst dieselben Prüffragen und zeigt, ob es besser wurde"
 	],
 	"project": {
@@ -78,7 +78,7 @@
 						"id": "zur-freigabe",
 						"label": "Warten auf Freigabe",
 						"aggregate": "count",
-						"record_type_key": "massnahme",
+						"record_type_key": "luecke",
 						"conditions": [{ "field": "status", "operator": "equals", "value": "Zur Freigabe" }]
 					},
 					{
@@ -146,7 +146,7 @@
 					{
 						"id": "mensch-entscheidet",
 						"title": "Der Mensch entscheidet",
-						"body": "Nichts geht ohne namentliche Freigabe live. Die Aktion „Freigeben“ setzt den Status; wer freigegeben hat und wann, steht danach an der Maßnahme. Der Assistent bereitet vor, entschieden wird hier.",
+						"body": "Tragen Sie vor der Freigabe an der Lücke „Freigegeben durch“ und „Freigegeben am“ ein. Erst dann erscheint die Aktion „Freigeben“, die nur den Status setzt. Die App trägt Namen und Datum nicht selbst ein und verhindert das Verschieben im Board nicht. Der Assistent bereitet vor, entschieden wird hier.",
 						"style": "warning"
 					},
 					{
@@ -206,6 +206,8 @@
 						"style": "primary",
 						"conditions": [
 							{ "field": "value:ursache", "operator": "is_not_empty" },
+							{ "field": "value:freigabe_durch", "operator": "is_not_empty" },
+							{ "field": "value:freigabe_am", "operator": "is_not_empty" },
 							{ "field": "status", "operator": "equals", "value": "Zur Freigabe" }
 						],
 						"patch": { "status": "Freigegeben" }
@@ -229,7 +231,7 @@
 				"action_record_type_key": "massnahme",
 				"source_record_type_key": "quelle",
 				"phases": ["Neu", "Gebündelt", "Maßnahme geplant", "Zur Freigabe", "Freigegeben", "Erledigt"],
-				"agent_rules": "Fragen aus dem Anfrageprotokoll einlesen und je Frage Kanal, Kategorie und Fundstelle erfassen. Gleiche Absicht bündeln, nicht gleichen Wortlaut: eine Lücke je Absicht, mit Häufigkeit, Ursache und Priorität. Je Lücke genau eine Maßnahme und genau einen Weg: Inhalt (Ingestion) oder Regel (Prompt) — nie beides. Nichts geht ohne namentliche Freigabe live; Freigabe durch und Freigabe am sind Pflicht, bevor eine Lücke auf Freigegeben steht. Keine kundenübergreifende Auswertung, keine personenbezogenen Daten in Titeln oder Notizen. Wirkung nur mit demselben Prüffragensatz vorher und nachher messen.",
+				"agent_rules": "Fragen aus dem Anfrageprotokoll einlesen und je Frage Kanal, Kategorie und Fundstelle erfassen. Gleiche Absicht bündeln, nicht gleichen Wortlaut: eine Lücke je Absicht, mit Häufigkeit, Ursache und Priorität. Je Lücke genau eine Maßnahme und genau einen Weg: Inhalt (Ingestion) oder Regel (Prompt) — nie beides. Nichts geht ohne namentliche Freigabe live; Freigegeben durch und Freigegeben am (Felder der Lücke) sind Pflicht, bevor eine Lücke auf Freigegeben steht; sie nie selbst ausfüllen. Keine kundenübergreifende Auswertung, keine personenbezogenen Daten in Titeln oder Notizen. Wirkung nur mit demselben Prüffragensatz vorher und nachher messen.",
 				"pulse": {
 					"suggested_rrule": "FREQ=WEEKLY;BYDAY=MO;BYHOUR=8;BYMINUTE=0",
 					"prompt": "Erstelle den wöchentlichen Flywheel-Durchlauf für diese App: neue Fragen seit dem letzten Lauf, Lücken ohne Maßnahme, Maßnahmen zur Freigabe mit Entscheidungsfrage, überfällige Maßnahmen. Nenne je Punkt Häufigkeit, Ursache und nächsten Schritt."
@@ -338,6 +340,16 @@
 					"key": "begruendung",
 					"name": "Warum zuerst",
 					"type": "long_text"
+				},
+				{
+					"key": "freigabe_durch",
+					"name": "Freigegeben durch",
+					"type": "text"
+				},
+				{
+					"key": "freigabe_am",
+					"name": "Freigegeben am",
+					"type": "date"
 				}
 			]
 		},
@@ -345,7 +357,7 @@
 			"key": "massnahme",
 			"name": "Maßnahme",
 			"kind": "record",
-			"description": "Genau ein Weg je Lücke: Inhalt (neuer oder präzisierter Abschnitt) oder Regel (Antwortregel, Rückfrage, Übergabe). Mit Verantwortlichkeit, Frist und Freigabe.",
+			"description": "Genau ein Weg je Lücke: Inhalt (neuer oder präzisierter Abschnitt) oder Regel (Antwortregel, Rückfrage, Übergabe). Mit Verantwortlichkeit und Frist.",
 			"fields": [
 				{
 					"key": "weg",
@@ -394,16 +406,6 @@
 					"key": "nachweis",
 					"name": "Nachweis",
 					"type": "long_text"
-				},
-				{
-					"key": "freigabe_durch",
-					"name": "Freigegeben durch",
-					"type": "text"
-				},
-				{
-					"key": "freigabe_am",
-					"name": "Freigegeben am",
-					"type": "date"
 				}
 			]
 		},
@@ -477,7 +479,9 @@
 					"value:prioritaet",
 					"value:haeufigkeit",
 					"status",
-					"value:quelle"
+					"value:quelle",
+					"value:freigabe_durch",
+					"value:freigabe_am"
 				],
 				"freeze_first_column": true
 			}
@@ -506,14 +510,13 @@
 			"type": "table",
 			"record_type_key": "massnahme",
 			"layout": {
-				"description": "Je Lücke genau eine Maßnahme, mit Weg, Verantwortlichkeit und Freigabe.",
+				"description": "Je Lücke genau eine Maßnahme, mit Weg und Verantwortlichkeit.",
 				"columns": [
 					"title",
 					"value:weg",
 					"value:art",
 					"value:verantwortlich",
-					"value:faellig",
-					"value:freigabe_durch"
+					"value:faellig"
 				],
 				"row_height": "tall"
 			}
@@ -550,7 +553,7 @@
 			"type": "form",
 			"record_type_key": "massnahme",
 			"layout": {
-				"form_intro": "Wählen Sie genau einen Weg: Inhalt oder Regel. Tragen Sie ein, wer die Maßnahme umsetzt und bis wann; die Freigabe erfolgt später durch eine benannte Person.",
+				"form_intro": "Wählen Sie genau einen Weg: Inhalt oder Regel. Tragen Sie ein, wer die Maßnahme umsetzt und bis wann; die Freigabe wird später an der Lücke eingetragen.",
 				"columns": [
 					"title",
 					"value:luecke",
@@ -689,5 +692,5 @@
 			}
 		}
 	],
-	"version": "1.0.0"
+	"version": "1.1.0"
 }
