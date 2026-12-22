@@ -596,7 +596,17 @@ test('the committed index equals what the generator writes for the committed cat
 	const index = JSON.parse(readFileSync(join(source, 'index.json'), 'utf8'));
 	assert.deepEqual(
 		index.collections.map((entry) => entry.id),
-		['it-service', 'kanzlei', 'marketing', 'praxis', 'versicherung', 'vertrieb']
+		[
+			'handwerk',
+			'it-service',
+			'kanzlei',
+			'kommune',
+			'marketing',
+			'praxis',
+			'produktion',
+			'versicherung',
+			'vertrieb'
+		]
 	);
 });
 

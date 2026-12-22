@@ -47,6 +47,29 @@
       ]
     },
     {
+      "id": "handwerk-abnahme",
+      "name": "Handwerk: Abnahme vorbereiten",
+      "description": "Zuständig für Checklisten zur Abnahme und Entwürfe von Abnahmeprotokollen mit offenen Mängeln und Vorbehalten. Nutzen vor und nach dem Abnahmetermin. Nicht für die Abnahmeentscheidung, Rechtsberatung oder die Bestimmung von Gewährleistungs- und anderen Fristen.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "handwerk-angebot-aufmass",
+      "name": "Handwerk: Angebot aus Aufmaß",
+      "description": "Zuständig für Angebotsentwürfe aus Aufmaß, Preisliste und Aufmaßregeln des Betriebs mit nachvollziehbarer Rechnung. Nutzen für Mengen, Positionen, Summen und den Angebotstext. Nicht für verbindliche Zusagen, Steuer- oder Vertragsfragen und Nachlässe ohne Freigabe.",
+      "version": "1.0.0",
+      "tools": [
+        "calculator"
+      ]
+    },
+    {
+      "id": "handwerk-baustellenprotokoll",
+      "name": "Handwerk: Baustellenprotokoll",
+      "description": "Zuständig für Baustellenprotokolle aus Stichworten oder Diktat: Anwesende, Stand, Feststellungen, Mängel und Aufgaben mit Person und Termin. Nutzen nach Begehung oder Baubesprechung. Nicht für die Abnahme, rechtliche Bewertungen oder Angaben, die niemand gemacht hat.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
       "id": "herr-anwalt",
       "name": "Herr Anwalt (ohne Gewähr)",
       "description": "Zuständig für Fragen, Prüfungen und Entwürfe im deutschen Recht mit der Skill-Bibliothek „Claude für deutsches Recht“ und geladenen Normtexten. Nutzen zum Einordnen eines Falls, Prüfen von Verträgen, Bescheiden und Schreiben und Entwerfen von Antworten. Nicht für verbindliche Rechtsberatung, Vertretung oder Fristenkontrolle im Einzelfall.",
@@ -111,6 +134,27 @@
       "tools": []
     },
     {
+      "id": "kommune-buergeranfrage",
+      "name": "Verwaltung: Bürgeranfrage",
+      "description": "Zuständig für Antwortentwürfe auf Anfragen von Bürgerinnen und Bürgern anhand der angehängten Leistungsbeschreibungen, Gebührenverzeichnisse und Merkblätter, mit Angabe der Quelle. Nutzen für verständliche Auskünfte zu Unterlagen, Ablauf und Gebühren. Nicht für Entscheidungen über Anträge, Zusagen oder Rechtsberatung.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "kommune-sitzungsvorbereitung",
+      "name": "Verwaltung: Sitzungsvorbereitung",
+      "description": "Zuständig für Zusammenfassungen von Vorlagen, Entwürfe für Beschlussvorschläge und die Prüfung auf offene Punkte anhand der angehängten Unterlagen. Nutzen bei der Vorbereitung von Gremiensitzungen. Nicht für das Fassen von Beschlüssen, politische Empfehlungen oder Rechtsberatung.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "kommune-vergabe",
+      "name": "Verwaltung: Vergabevorbereitung",
+      "description": "Zuständig für Entwürfe von Leistungsbeschreibungen, Bewertungskriterien und Vergabevermerken nach den angehängten internen Vergaberegeln. Nutzen für Fachämter, die eine Beschaffung vorbereiten. Nicht für die Wahl des Vergabeverfahrens, die Zuschlagsentscheidung, Rechtsberatung oder den Abgleich mit IT-Sicherheitskatalogen.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
       "id": "marketing-auswertung",
       "name": "Marketing: Briefing und Auswertung",
       "description": "Zuständig für Kampagnenbriefings und die verständliche Zusammenfassung von Ergebnissen mit Rechenweg und Empfehlungen. Nutzen zum Vergleich von Zahlen mit den Zielwerten des Briefings. Nicht für unbelegte Kennzahlen oder personenbezogene Auswertungen einzelner Besucher.",
@@ -151,6 +195,27 @@
       "id": "praxis-patienteninfo",
       "name": "Praxis: Patienteninformation",
       "description": "Zuständig für Texte an Patientinnen und Patienten in einfacher Sprache nach den Sprachregeln der Praxis. Nutzen für Informationen zu Abläufen, Aushänge, Briefe und Terminerinnerungen. Nicht für medizinische Ratschläge, Diagnosen, Dosierungen oder Prognosen.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "produktion-8d-report",
+      "name": "Produktion: 8D-Bericht",
+      "description": "Zuständig für Entwürfe von 8D-Berichten aus Abweichungen, Reklamationen und Notizen. Nutzen zum Gliedern nach D1 bis D8, für Rückfragen zur Ursache und zum Finden von Lücken. Nicht für die Bestätigung einer Ursache, die Wirksamkeit oder den Abschluss eines Falls.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "produktion-pruefprotokoll",
+      "name": "Produktion: Prüfprotokoll",
+      "description": "Zuständig für Prüfpläne aus Arbeitsanweisungen und für sachliche Abweichungstexte nach einer Prüfung. Nutzen zum Vorbereiten von Prüfschritten mit Einheit und Grenzwerten und zum Formulieren von Befunden. Nicht für die Festlegung von Toleranzen, die Freigabe von Teilen oder die Bewertung von Normkonformität.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "produktion-schichtuebergabe",
+      "name": "Produktion: Schichtübergabe",
+      "description": "Zuständig für das Ordnen von Stichworten zu einer kurzen Schichtübergabe für die nächste Schicht. Nutzen am Schichtende und zum Nachfragen nach offenen Punkten. Nicht für Störungsbehebung an Anlagen, Arbeitssicherheitsentscheidungen oder die Bewertung von Personen.",
       "version": "1.0.0",
       "tools": []
     },
@@ -454,6 +519,22 @@
       "format": "vibe-app-v1"
     },
     {
+      "id": "handwerk-aufmass-rechner",
+      "name": "Aufmaß-Rechner",
+      "description": "Zuständig für Aufmaß und Angebotssumme: Räume, Abzüge und Positionen mit Rechenweg, Netto, Umsatzsteuer, Brutto, Rabattprobe und Angebotstext. Nutzen für Handwerk und Bau beim Kalkulieren vor Ort und im Büro. Nicht für Abrechnung, Steuerberatung oder verbindliche Angebote ohne Prüfung.",
+      "version": "1.0.0",
+      "category": "Construction",
+      "format": "vibe-app-v1"
+    },
+    {
+      "id": "handwerk-maengel-board",
+      "name": "Mängel-Board",
+      "description": "Zuständig für Mängel je Baustelle: Gewerk, Ort, verantwortliche Person, Frist, Status, Verlauf und Abnahmevermerk, auch auf dem Telefon. Nutzen für Bauleitung und Handwerksbetriebe bei Begehung und Nacharbeit. Nicht für Fotos, rechtliche Fristberechnung oder die Abnahmeerklärung selbst.",
+      "version": "1.0.0",
+      "category": "Construction",
+      "format": "vibe-app-v1"
+    },
+    {
       "id": "it-service-onboarding",
       "name": "IT-Ein-/Austritt & Change-Log",
       "description": "Zuständig für Ein- und Austritts-Checklisten sowie ein Change- und Störungsprotokoll im IT-Betrieb. Nutzen für IT-Teams und Service Desks zur strukturierten Nachverfolgung; nicht zum Speichern von Passwörtern, Schlüsseln oder Lizenz-Secrets. Speichert Mitarbeitendennamen, Ein-/Austrittsdaten, Checklistenpunkte, Change-Einträge und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
@@ -467,6 +548,22 @@
       "description": "Zuständig für die Volltext- und Dokumentensuche über Ihre freigegebenen Wissensdatenbanken mit Lesemodus und Lesezeichen. Nutzen für Teams zum schnellen Nachschlagen von Handbüchern und Richtlinien; nicht zum Bearbeiten von Dokumenten. Speichert Lesezeichen je Benutzerkonto in der App-Datenbank. Lesezeichen anlegen und entfernen kann, wer die App bearbeiten darf; wer das darf, kann auch alle App-Daten lesen.",
       "version": "1.2.0",
       "category": "Knowledge",
+      "format": "vibe-app-v1"
+    },
+    {
+      "id": "kommune-antrags-tracker",
+      "name": "Antrags-Tracker",
+      "description": "Zuständig für Anträge mit Art, Eingang, zuständiger Person, selbst festgelegtem Bearbeitungsziel, Unterlagen-Checkliste, Status und begründeter Entscheidung. Nutzen in Verwaltungsteams, damit kein Antrag liegen bleibt; nicht zur Berechnung gesetzlicher Fristen, nicht als Fachverfahren und nicht für automatische Entscheidungen. Speichert Aktenzeichen, kurzen Betreff, Entscheidungsgründe und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank, keine Angaben zu Antragstellenden.",
+      "version": "1.0.0",
+      "category": "Public administration",
+      "format": "vibe-app-v1"
+    },
+    {
+      "id": "kommune-sitzungs-cockpit",
+      "name": "Sitzungs-Cockpit",
+      "description": "Zuständig für Gremiensitzungen mit Tagesordnung: Vorlagentext, Zusammenfassung, Beschlussvorschlag, zuständige Stelle, Freigabe, Ergebnis, Folgeaufgaben und Beschlussregister. Nutzen in Verwaltung und Sitzungsdienst zur Vor- und Nachbereitung; nicht als amtliche Niederschrift und nicht für Abstimmungen oder rechtliche Bewertungen. Speichert Sitzungsunterlagen, Verweise auf Fundstellen (Dokumenttitel und Position, ohne Dokumenttext) und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
+      "version": "1.0.0",
+      "category": "Public administration",
       "format": "vibe-app-v1"
     },
     {
@@ -498,6 +595,22 @@
       "description": "Zuständig für Praxisorganisation, Hygieneplan-Prüfungen, wiederkehrende Pflichten und Teambesprechungen. Nutzen für Praxisteams zur internen Qualitäts- und Ablaufsteuerung; nicht für Patientendaten, Befunde oder Behandlungsdokumentation. Speichert Aufgabentitel, Kategorie, Fälligkeitsdaten, Hinweise ohne Patientendaten und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
       "version": "1.2.0",
       "category": "Healthcare",
+      "format": "vibe-app-v1"
+    },
+    {
+      "id": "produktion-capa-board",
+      "name": "CAPA-Board",
+      "description": "Zuständig für Korrektur- und Vorbeugemaßnahmen mit Status-Spalten, 8D-Abschnitten, Termin, Wirksamkeitsprüfung und Verlauf. Nutzen in Fertigung und Qualitätssicherung nach Abweichungen, Reklamationen oder Audits. Nicht für Freigaben oder rechtliche Bewertungen. Speichert Namen von Verantwortlichen und Bearbeitenden in der App-Datenbank.",
+      "version": "1.0.0",
+      "category": "Manufacturing",
+      "format": "vibe-app-v1"
+    },
+    {
+      "id": "produktion-pruefprotokoll",
+      "name": "Prüfprotokoll",
+      "description": "Zuständig für Prüfpläne und die Prüfung eines Auftrags Schritt für Schritt am Telefon, mit Messwerten gegen Grenzen, Verlauf und CSV-Export. Nutzen in Fertigung und Qualitätssicherung. Nicht für die Freigabe von Teilen oder die Messmittelverwaltung. Speichert Namen der Prüfenden in der App-Datenbank.",
+      "version": "1.0.0",
+      "category": "Manufacturing",
       "format": "vibe-app-v1"
     },
     {
@@ -541,6 +654,22 @@
   ],
   "collections": [
     {
+      "id": "handwerk",
+      "name": "Handwerk & Bau",
+      "description": "Zuständig für den Weg vom Aufmaß zur Abnahme: Mengen und Angebot rechnen, Baustellenprotokoll schreiben, Mängel verfolgen und die Abnahme vorbereiten. Nutzen für Handwerksbetriebe und Bauleitung im Büro und auf der Baustelle. Nicht für Rechts- oder Steuerberatung, Statik oder verbindliche Zusagen.",
+      "version": "1.0.0",
+      "assistants": [
+        "handwerk-angebot-aufmass",
+        "handwerk-baustellenprotokoll",
+        "handwerk-abnahme"
+      ],
+      "apps": [
+        "handwerk-aufmass-rechner",
+        "handwerk-maengel-board"
+      ],
+      "has_examples": true
+    },
+    {
       "id": "it-service",
       "name": "IT-Service",
       "description": "Zuständig für den Service-Desk und den Systembetrieb: Störungen anhand von Runbooks und Eskalationsmatrix bearbeiten, Incident-Berichte und Change-Anträge entwerfen, Ein- und Austritte vorbereiten. Nutzen für IT-Teams und Rufbereitschaft. Nicht für den Zugriff auf Systeme oder Freigaben.",
@@ -569,6 +698,22 @@
       "apps": [
         "matter-deadline-board",
         "knowledge-search-portal"
+      ],
+      "has_examples": true
+    },
+    {
+      "id": "kommune",
+      "name": "Kommune & Verwaltung",
+      "description": "Zuständig für den Verwaltungsalltag: Gremiensitzungen vor- und nachbereiten, Anträge verfolgen, Bürgeranfragen mit Quelle beantworten und Beschaffungen vorbereiten. Nutzen für Sachbearbeitung, Sitzungsdienst und Fachämter. Nicht für Beschlüsse, Entscheidungen über Anträge, Zuschläge oder Rechtsberatung.",
+      "version": "1.0.0",
+      "assistants": [
+        "kommune-buergeranfrage",
+        "kommune-sitzungsvorbereitung",
+        "kommune-vergabe"
+      ],
+      "apps": [
+        "kommune-sitzungs-cockpit",
+        "kommune-antrags-tracker"
       ],
       "has_examples": true
     },
@@ -603,6 +748,22 @@
       "apps": [
         "praxis-aufgabenboard",
         "knowledge-search-portal"
+      ],
+      "has_examples": true
+    },
+    {
+      "id": "produktion",
+      "name": "Produktion & Fertigung",
+      "description": "Zuständig für den Qualitätsalltag in der Fertigung: Prüfungen nach Prüfplan, Abweichungen, Korrekturmaßnahmen mit 8D und die Schichtübergabe. Nutzen für Fertigung, Qualitätssicherung und Schichtleitung. Nicht für Maschinensteuerung, Teilefreigaben oder den Nachweis von Normkonformität.",
+      "version": "1.0.0",
+      "assistants": [
+        "produktion-pruefprotokoll",
+        "produktion-8d-report",
+        "produktion-schichtuebergabe"
+      ],
+      "apps": [
+        "produktion-pruefprotokoll",
+        "produktion-capa-board"
       ],
       "has_examples": true
     },

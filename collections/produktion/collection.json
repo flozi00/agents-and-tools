@@ -1,0 +1,31 @@
+{
+	"id": "produktion",
+	"name": "Produktion & Fertigung",
+	"version": "1.0.0",
+	"description": "Zuständig für den Qualitätsalltag in der Fertigung: Prüfungen nach Prüfplan, Abweichungen, Korrekturmaßnahmen mit 8D und die Schichtübergabe. Nutzen für Fertigung, Qualitätssicherung und Schichtleitung. Nicht für Maschinensteuerung, Teilefreigaben oder den Nachweis von Normkonformität.",
+	"assistants": [
+		"produktion-pruefprotokoll",
+		"produktion-8d-report",
+		"produktion-schichtuebergabe"
+	],
+	"apps": ["produktion-pruefprotokoll", "produktion-capa-board"],
+	"examples": {
+		"face": "Fertigung",
+		"knowledge": {
+			"name": "Beispielwissen {{company}} {{face}}",
+			"description": "Erfundene Unterlagen einer Beispielfertigung: Arbeitsanweisung, Prüfplan, ein früherer 8D-Bericht und eine Schichtübergabe.",
+			"documents": [
+				"ueber-diese-beispiele",
+				"arbeitsanweisung-deckelmontage",
+				"pruefplan-gehaeusedeckel",
+				"8d-bericht-lagerbohrung",
+				"schichtuebergabe-fruehschicht"
+			],
+			"assistants": [
+				"produktion-pruefprotokoll",
+				"produktion-8d-report",
+				"produktion-schichtuebergabe"
+			]
+		}
+	}
+}
