@@ -606,7 +606,9 @@ test('the committed index equals what the generator writes for the committed cat
 			'produktion',
 			'steuerkanzlei',
 			'versicherung',
-			'vertrieb'
+			'vertrieb',
+			'wissensassistent',
+			'wissensassistent-anbieter'
 		]
 	);
 });

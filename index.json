@@ -385,6 +385,56 @@
       ]
     },
     {
+      "id": "wissensassistent-architektur",
+      "name": "Wissensassistent: Architektur",
+      "description": "Zuständig für das Vorbereiten technischer Entscheidungen beim Aufbau von Wissensassistenten für Kunden. Nutzen beim Vergleichen von Optionen, beim Begründen einer Wahl und beim Formulieren offener Fragen an Lieferanten. Nicht für die Entscheidung selbst, für Konfigurationsänderungen oder für Aussagen zur Rechtskonformität.",
+      "version": "1.0.0",
+      "tools": [
+        "table_analysis"
+      ],
+      "apps": [
+        "architektur-entscheidungsboard"
+      ]
+    },
+    {
+      "id": "wissensassistent-auskunft",
+      "name": "Wissensassistent: Auskunft",
+      "description": "Zuständig für Fragen an die angehängten Handbücher und Richtlinien, mit Dokument und Kapitel zu jeder Aussage. Nutzen beim schnellen Nachschlagen von Regeln, Zuständigkeiten und Abläufen; Lücken, Widersprüche und veraltete Stellen werden benannt. Nicht für Auskünfte ohne Quelle, für Rechtsberatung oder für Entscheidungen.",
+      "version": "1.0.0",
+      "tools": [
+        "table_analysis"
+      ],
+      "apps": [
+        "knowledge-search-portal"
+      ]
+    },
+    {
+      "id": "wissensassistent-betrieb",
+      "name": "Wissensassistent: Betrieb",
+      "description": "Zuständig für das Auswerten von Kennzahlen, Kosten und Antwortzeiten im laufenden Betrieb eines Wissensassistenten. Nutzen für Betriebsberichte, Vergleiche von Varianten und das Vorbereiten von Maßnahmen. Nicht für Änderungen am System, für Zusagen zu Kosten oder Antwortzeiten oder für die Bewertung von Personen.",
+      "version": "1.0.0",
+      "tools": [
+        "table_analysis",
+        "calculator"
+      ],
+      "apps": [
+        "wissens-cockpit",
+        "kosten-latenz-simulator"
+      ]
+    },
+    {
+      "id": "wissensassistent-eskalation",
+      "name": "Wissensassistent: Übergabe",
+      "description": "Zuständig für die Übergabe offener Fragen an Menschen: Übergabetext, Ticket-Entwurf, Rückmeldung an die Verantwortlichen des Wissens und Zwischennachricht an die fragende Person. Nutzen, wenn die Unterlagen eine Frage nicht beantworten oder sich widersprechen. Nicht für das Anlegen oder Versenden, für Zusagen oder für Entscheidungen.",
+      "version": "1.0.0",
+      "tools": [
+        "table_analysis"
+      ],
+      "apps": [
+        "wissens-flywheel"
+      ]
+    },
+    {
       "id": "wissensassistent-experteninterview",
       "name": "Wissensassistent: Experteninterview",
       "description": "Zuständig für geführte Interviews mit erfahrenen Kolleginnen und Kollegen, um Wissen zu erheben, das in keinem Handbuch steht. Nutzen beim Vorbereiten, Durchführen und Auswerten solcher Gespräche und beim Schreiben des Wissensartikels. Nicht für Beurteilungen von Personen oder für vertrauliche Angaben ohne Freigabe.",
@@ -414,6 +464,30 @@
       "version": "1.1.0",
       "tools": [
         "table_analysis"
+      ]
+    },
+    {
+      "id": "wissensassistent-mandant",
+      "name": "Wissensassistent: Mandanten",
+      "description": "Zuständig für das Einrichten, Abnehmen und Beenden eines Wissensassistenten je Kunde mit getrennten Daten. Nutzen für Checklisten zur Trennung, Übergaben, Statusberichte und das Löschen zum Vertragsende. Nicht für Vertragsentwürfe, Rechtsberatung, Zugriffe auf Kundensysteme oder die Freigabe zum Betrieb.",
+      "version": "1.0.0",
+      "tools": [
+        "table_analysis"
+      ],
+      "apps": [
+        "mandanten-cockpit"
+      ]
+    },
+    {
+      "id": "wissensassistent-qualitaetscheck",
+      "name": "Wissensassistent: Qualitätscheck",
+      "description": "Zuständig für die Prüfung von Dokumenten auf Widersprüche, veraltete und unklare Stellen, mit Vorschlägen für Testfragen. Nutzen vor dem Aufnehmen und bei der regelmäßigen Pflege der Unterlagen. Nicht für die Auswertung des Frageprotokolls, für das Ändern der Dokumente oder für die Freigabe.",
+      "version": "1.0.0",
+      "tools": [
+        "table_analysis"
+      ],
+      "apps": [
+        "ingestion-tracker"
       ]
     }
   ],
@@ -572,6 +646,22 @@
   ],
   "apps": [
     {
+      "id": "abnahme-cockpit",
+      "name": "Abnahme-Cockpit",
+      "description": "Zuständig für die Abnahme einer Wissensdatenbank vor dem Betrieb: Testfragen mit erwarteter Antwort und Fundstelle, Testläufe mit Suchtreffern und Bewertung durch Menschen, Vergleich zweier Läufe, Schwelle und Freigabe. Nutzen für Fachverantwortliche, die entscheiden, ob ein Auskunftsassistent starten darf. Nicht für automatische Bewertungen, Freigaben ohne Menschen oder Aussagen zu Rechts- oder Normkonformität.",
+      "version": "1.0.0",
+      "category": "Knowledge",
+      "format": "vibe-app-v1"
+    },
+    {
+      "id": "architektur-entscheidungsboard",
+      "name": "Architektur-Entscheidungen",
+      "description": "Zuständig für die Entscheidungen beim Aufbau eines Wissensassistenten: Frage, Varianten mit Vor- und Nachteilen, Entscheidung, Begründung, Folge, Verantwortliche, Status und offene Fragen an Zulieferer mit Termin. Nutzen, um nachzuvollziehen, was warum entschieden wurde und welche Antworten noch fehlen. Nicht zum Konfigurieren von Systemen und nicht als automatische Empfehlung für eine Technik.",
+      "version": "1.0.0",
+      "category": "IT",
+      "format": "vibe-app-v1"
+    },
+    {
       "id": "crm-deal-pipeline",
       "name": "CRM & Deal-Pipeline",
       "description": "Zuständig für Kundenkonten, Verkaufschancen je Phase, Wiedervorlagedaten und Pipeline-Übersicht in Ihren Markenfarben. Nutzen im B2B-Vertrieb für Außen- und Innendienst; nicht für verbindliche Angebotsfreigaben oder Rabatte. Speichert Firmennamen, Ansprechpersonen, Deals und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
@@ -593,6 +683,14 @@
       "description": "Zuständig für Mängel je Baustelle: Gewerk, Ort, verantwortliche Person, Frist, Status, Verlauf und Abnahmevermerk, auch auf dem Telefon. Nutzen für Bauleitung und Handwerksbetriebe bei Begehung und Nacharbeit. Nicht für Fotos, rechtliche Fristberechnung oder die Abnahmeerklärung selbst.",
       "version": "1.0.0",
       "category": "Construction",
+      "format": "vibe-app-v1"
+    },
+    {
+      "id": "ingestion-tracker",
+      "name": "Dokumenten-Register",
+      "description": "Zuständig für den Überblick über die Dokumente einer Wissensdatenbank: Abgleich mit dem aktuellen Bestand, Version, Stand, verantwortliche Stelle, nächste Prüfung, Status, Warnungen und Freigabe. Nutzen für Fachstellen, die Handbücher und Richtlinien aktuell halten. Nicht für das Speichern von Dokumentinhalten, automatische Qualitätsurteile oder Aussagen zu Rechtskonformität.",
+      "version": "1.0.0",
+      "category": "Knowledge",
       "format": "vibe-app-v1"
     },
     {
@@ -633,6 +731,22 @@
       "description": "Zuständig für Gremiensitzungen mit Tagesordnung: Vorlagentext, Zusammenfassung, Beschlussvorschlag, zuständige Stelle, Freigabe, Ergebnis, Folgeaufgaben und Beschlussregister. Nutzen in Verwaltung und Sitzungsdienst zur Vor- und Nachbereitung; nicht als amtliche Niederschrift und nicht für Abstimmungen oder rechtliche Bewertungen. Speichert Sitzungsunterlagen, Verweise auf Fundstellen (Dokumenttitel und Position, ohne Dokumenttext) und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
       "version": "1.0.0",
       "category": "Public administration",
+      "format": "vibe-app-v1"
+    },
+    {
+      "id": "kosten-latenz-simulator",
+      "name": "Kosten und Antwortzeit",
+      "description": "Zuständig für den Vergleich von bis zu vier Betriebsszenarien eines Wissensassistenten: Kosten je Monat, je 1000 Fragen und je Frage, Gleichstand zweier Szenarien, geschätzte Antwortzeit je Anteil und Was-wäre-wenn für die Fragenmenge, mit Rechenweg und Quellenangabe je Eingabe. Nutzen, um Angebote und eigenen Betrieb nachvollziehbar zu vergleichen. Nicht als Preisliste, nicht als Zusage von Antwortzeiten und nicht als Abrechnung.",
+      "version": "1.0.0",
+      "category": "IT",
+      "format": "vibe-app-v1"
+    },
+    {
+      "id": "mandanten-cockpit",
+      "name": "Mandanten-Übersicht",
+      "description": "Zuständig für den Überblick eines IT-Dienstleisters über die betreuten Kunden eines Wissensassistenten: Wissensbasis, Status, Vereinbarung zur Auftragsverarbeitung mit Gültigkeit, Aufbewahrung, Verantwortliche und Prüfliste zur Trennung mit Befund und Nachweis. Nutzen, um zu sehen, bei welchem Kunden vor oder im Betrieb noch etwas offen ist. Nicht für Inhalte der Kunden, nicht als rechtliche Bewertung und nicht als Nachweis der Konformität.",
+      "version": "1.0.0",
+      "category": "IT",
       "format": "vibe-app-v1"
     },
     {
@@ -727,6 +841,14 @@
       "description": "Zuständig für die strukturierte Aufnahme von Sachschäden, fehlende Unterlagen, Triage-Phasen und die dokumentierte menschliche Entscheidung. Nutzen in der Sachbearbeitung von Versicherungen; nicht für automatisierte Auszahlungen, Gesundheitsdaten oder Bankverbindungen. Speichert interne Vorgangsreferenz, Anspruchssteller-Namen, Status, Unterlagenstatus, Entscheidungsvermerk und Bearbeitungsnamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
       "version": "1.2.0",
       "category": "Insurance",
+      "format": "vibe-app-v1"
+    },
+    {
+      "id": "wissens-cockpit",
+      "name": "Wissens-Cockpit",
+      "description": "Zuständig für die Kennzahlen eines Wissensassistenten aus einem eingelesenen Fragenprotokoll: Anzahl der Fragen, Antwortquote, Fragen ohne Antwort, Übergaben, Themen, Verlauf je Tag und Antwortzeit, mit Zeitraumvergleich. Nutzen, um zu sehen, wie sich der Assistent entwickelt und welche Themen noch nicht beantwortet werden. Nicht zum Auslesen von Chats, nicht zum Speichern von Fragetexten oder Namen und nicht zur Bewertung von Personen.",
+      "version": "1.0.0",
+      "category": "Knowledge",
       "format": "vibe-app-v1"
     },
     {
@@ -905,6 +1027,48 @@
         "knowledge-search-portal"
       ],
       "has_examples": true
+    },
+    {
+      "id": "wissensassistent",
+      "name": "Wissensassistent",
+      "description": "Zuständig dafür, Handbücher und Richtlinien eines Unternehmens beantwortbar zu machen: aufbauen, abnehmen, betreiben und verbessern, mit Fundstellen, Testfragen und Übergabe an Menschen. Nutzen für Verantwortliche des Wissens und Mitarbeitende. Nicht für Entscheidungen, Freigaben ohne Menschen oder Rechtsberatung.",
+      "version": "1.0.0",
+      "assistants": [
+        "wissensassistent-auskunft",
+        "wissensassistent-ingestion",
+        "wissensassistent-gespraechsfuehrung",
+        "wissensassistent-abnahmetest",
+        "wissensassistent-qualitaetscheck",
+        "wissensassistent-eskalation",
+        "wissensassistent-flywheel",
+        "wissensassistent-experteninterview"
+      ],
+      "apps": [
+        "abnahme-cockpit",
+        "ingestion-tracker",
+        "wissens-cockpit",
+        "wissens-flywheel",
+        "knowledge-search-portal"
+      ],
+      "has_examples": true
+    },
+    {
+      "id": "wissensassistent-anbieter",
+      "name": "Wissensassistent für Anbieter",
+      "description": "Zuständig für IT-Dienstleister, die Wissensassistenten für Kunden entwerfen und betreiben: technische Entscheidungen, Kundenübersicht mit Trennung der Daten, Kosten, Antwortzeit und Kennzahlen. Nutzen für Planung und Betrieb. Nicht für Rechtsberatung, Zusagen an Kunden oder Zugriffe auf Kundensysteme.",
+      "version": "1.0.0",
+      "assistants": [
+        "wissensassistent-architektur",
+        "wissensassistent-mandant",
+        "wissensassistent-betrieb"
+      ],
+      "apps": [
+        "architektur-entscheidungsboard",
+        "mandanten-cockpit",
+        "kosten-latenz-simulator",
+        "wissens-cockpit"
+      ],
+      "has_examples": false
     }
   ]
 }
