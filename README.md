@@ -21,11 +21,14 @@ tools/<tool_id>/metadata.json    native catalog metadata
 tools/<tool_id>/tool.py          external Python catalog compatibility
 assistants/<assistant_id>/assistant.json
 apps/<app_id>/app.json
+collections/<collection_id>/collection.json
+collections/<collection_id>/examples/<name>.md   optional fictional example documents
 ```
 
 The backend reads `index.json`, each tool's selected source (`tool.json` for
 `format: "primeline-native"`, otherwise `tool.py`), and
-`assistants/<id>/assistant.json` and `apps/<id>/app.json`. File locations are derived from ids, never
+`assistants/<id>/assistant.json`, `apps/<id>/app.json` and
+`collections/<id>/collection.json`. File locations are derived from ids, never
 from paths inside the index. Both tool formats retain the installation's
 existing access checks, valves and private execution VM.
 
@@ -146,6 +149,106 @@ installation-local keys (`access_grants`, `exported_at`, `source_project_id`,
 `source_project_name`) and regenerates `index.json`. It warns when records are
 included: publish only sample data, never client data. Bump `version` when you
 replace an app.
+
+### Vibe apps (`"format": "vibe-app-v1"`)
+
+A second app format carries an app built in the App Studio with its own
+database. `app.json` has a top-level `"format": "vibe-app-v1"`, `id` (equal to
+the directory), `name`, `version`, `description`, `category`, optional `tags`,
+a `vibe_app` object and `migrations`:
+
+- `vibe_app.files` maps relative paths (`.svelte`, `.js`, `.css`, `.json`) to
+  source text; `vibe_app.entry` is one of them and ends in `.svelte`.
+  `vibe_app.operations` are the named, parameterised SQL statements the app may
+  run; `vibe_app.capabilities`, `brand_profile_id` and `knowledge_slots` complete
+  the shape.
+- `migrations` is a non-empty list of `{id, description, sql}` that create the
+  schema. They contain no seed rows and no real names.
+
+`index.json` lists such an app like a legacy app (`id`, `name`, `description`,
+`version`, `category`) plus `"format": "vibe-app-v1"`; legacy entries have no
+`format` key. Any other `format` value is refused.
+
+Generator-enforced (structure and portability): the keys and non-empty texts
+above, `entry` in `files`, safe relative file paths with the allowed
+extensions and at most 30 files, a non-empty `migrations` list with unique
+ids, no `capabilities.sql_connector`, `brand_profile_id` absent or empty, at
+most 8 `knowledge_slots` whose `key` matches `^[a-z0-9_-]{1,40}$` and whose
+`knowledge_base_id` is absent or `null`.
+
+Server-enforced when the app is installed (not checked here): at most 30
+files, 200 KiB per file and 600 KiB in total, 64 operations, 8 knowledge slots
+and 20 migrations, plus the SQL, parameters and access rules themselves.
+
+A collection may list such apps in its `apps`, and one app may be listed by
+several collections (the server keeps one copy). On a demo instance, a
+collection install with example documents binds the knowledge slot `primary`
+of its apps to the collection's example knowledge base; on any other
+installation slots stay unbound.
+
+## Collections
+
+A collection is a named set of assistants and apps for one target group (law
+firm, practice, insurance, IT service, sales, marketing). An administrator
+installs the whole set in one step. `collection_id` must be lowercase
+kebab-case and equal to the directory name. `collection.json`:
+
+```json
+{
+	"id": "kanzlei",
+	"name": "Kanzlei",
+	"version": "1.0.0",
+	"description": "Zuständig für … Nutzen bei … Nicht für …",
+	"assistants": ["kanzlei-vertragspruefung"],
+	"apps": [],
+	"examples": {
+		"face": "Recht",
+		"knowledge": {
+			"name": "Beispielwissen {{company}} {{face}}",
+			"description": "Erfundene Unterlagen …",
+			"documents": ["ueber-diese-beispiele", "klausel-playbook-liefervertraege"],
+			"assistants": ["kanzlei-vertragspruefung"]
+		}
+	}
+}
+```
+
+Enforced by `generate_index.mjs` (the index is not written when one fails):
+
+- Exactly these keys; `examples` is optional. `name`, `description` and
+  `version` are non-empty text.
+- `assistants` (at least one) and `apps` list ids that exist in this Hub, each
+  at most once.
+- `examples.knowledge.documents`: 1 to 12 kebab-case names, each at most once,
+  each with a non-empty `examples/<name>.md` of at most 1 MiB.
+  `examples.knowledge.assistants` is a non-empty subset of the collection's
+  `assistants`.
+- The fictional company is called “imaginary-part”; the server replaces
+  `{{company}}` with it. The literal name (compared case-insensitively) appears
+  nowhere in `examples.face`, the knowledge name or description, or any example
+  document; only the tokens stand for it.
+- `index.json` lists each collection as `id`, `name`, `description`, `version`,
+  `assistants`, `apps` and `has_examples`.
+
+Conventions reviewers check (not machine-enforced):
+
+- The description follows the assistant rule (“Zuständig für … Nutzen bei …
+  Nicht für …”).
+- A collection brings no new kind of content: its assistants and apps stay
+  portable and work for real customers without the example documents. Installing
+  a collection must not download anything or need credentials, so a collection
+  does not list assistants with `skill_libraries` or tools that call external
+  services needing access.
+- Assistant suggestion prompts make sense without the example documents.
+- The example documents are the only fictional part. The first one
+  (`ueber-diese-beispiele`) says that company, people, cases and figures are
+  invented and that nothing is advice. They contain no real firm, person, case
+  number, IBAN, phone number or e-mail address, and no product or competitor
+  brands.
+- Example documents are only installed on demo instances, never on a production
+  installation. They may use two tokens that the installer replaces: `{{company}}`
+  (the fictional umbrella company) and `{{face}}` (the collection's
+  `examples.face`). Only `examples.knowledge.name` and the documents use them.
 
 ## Übernommene Werkzeuge
 

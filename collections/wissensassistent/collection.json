@@ -1,0 +1,50 @@
+{
+	"id": "wissensassistent",
+	"name": "Wissensassistent",
+	"version": "1.0.0",
+	"description": "Zuständig dafür, Handbücher und Richtlinien eines Unternehmens beantwortbar zu machen: aufbauen, abnehmen, betreiben und verbessern, mit Fundstellen, Testfragen und Übergabe an Menschen. Nutzen für Verantwortliche des Wissens und Mitarbeitende. Nicht für Entscheidungen, Freigaben ohne Menschen oder Rechtsberatung.",
+	"assistants": [
+		"wissensassistent-auskunft",
+		"wissensassistent-ingestion",
+		"wissensassistent-gespraechsfuehrung",
+		"wissensassistent-abnahmetest",
+		"wissensassistent-qualitaetscheck",
+		"wissensassistent-eskalation",
+		"wissensassistent-flywheel",
+		"wissensassistent-experteninterview"
+	],
+	"apps": [
+		"abnahme-cockpit",
+		"ingestion-tracker",
+		"wissens-cockpit",
+		"wissens-flywheel",
+		"knowledge-search-portal"
+	],
+	"examples": {
+		"face": "Unternehmen",
+		"knowledge": {
+			"name": "Beispielwissen {{company}} {{face}}",
+			"description": "Erfundene Unterlagen eines Beispielunternehmens: Urlaubsregelung, Reisekostenrichtlinie in zwei Ständen, Einkaufs- und IT-Richtlinie, Onboarding-Leitfaden und Fragen an den Service.",
+			"documents": [
+				"ueber-diese-beispiele",
+				"urlaubsregelung",
+				"reisekostenrichtlinie",
+				"reisekostenrichtlinie-altbestand",
+				"einkaufsrichtlinie",
+				"it-nutzungsrichtlinie",
+				"onboarding-leitfaden",
+				"service-faq"
+			],
+			"assistants": [
+				"wissensassistent-auskunft",
+				"wissensassistent-ingestion",
+				"wissensassistent-gespraechsfuehrung",
+				"wissensassistent-abnahmetest",
+				"wissensassistent-qualitaetscheck",
+				"wissensassistent-eskalation",
+				"wissensassistent-flywheel",
+				"wissensassistent-experteninterview"
+			]
+		}
+	}
+}

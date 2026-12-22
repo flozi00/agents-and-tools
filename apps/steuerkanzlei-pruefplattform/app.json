@@ -1,33 +1,32 @@
 {
 	"id": "steuerkanzlei-pruefplattform",
 	"name": "Tax firm: Plausibility & review platform",
-	"description": "Run plausibility checks on your own tax, accounting, payroll and year-end data: saved check rules and prior-year comparisons flag the anomalies, the assistant drafts a review note with the triggering rule and the numbers, and the professional decision stays with your team.",
+	"description": "Organise manual plausibility reviews of your own tax, accounting, payroll and year-end data: record check rules as a checklist, log each finding with the rule and the numbers, and track its review status. The app does not run the checks itself; the professional assessment stays with your team.",
 	"category": "Tax",
 	"schema_version": 1,
-	"tags": ["Steuerkanzlei", "Plausibilitätsprüfung", "Prüfengine", "AI-ready"],
+	"tags": ["Steuerkanzlei", "Plausibilitätsprüfung", "Prüfliste", "AI-ready"],
 	"features": [
 		"Prüfläufe je Mandant und Bereich (Fibu, Lohn, Steuererklärung, EÜR, Jahresabschluss)",
-		"Prüfregeln mit Schwellenwerten: Vorjahresvergleich, Kennzahlen, Plausibilitätsregeln",
-		"Prüfhinweise mit auslösender Regel, den zugrunde liegenden Zahlen und dem Prüfauftrag",
-		"Beleg- und Kontierungsprüfungen: Vollständigkeit und § 13b UStG / igE als einschaltbare Prüfregeln",
-		"Berechtigte Wissenssuche: Kanzleihandbuch, Checklisten, Arbeitsanweisungen",
+		"Regelverzeichnis mit Schwellenwerten als Checkliste für die manuelle Prüfung",
+		"Prüfhinweise mit zugeordneter Regel, den zugrunde liegenden Zahlen und dem Prüfauftrag",
+		"Beleg- und Kontierungsprüfungen sowie § 13b UStG / igE als hinterlegte Prüfpunkte",
 		"Prüfbericht als Checkliste für die fachliche Prüfung durch den Steuerberater",
-		"Wöchentliche Prüfübersicht als Automatisierung mit Ampel je Prüflauf"
+		"Wöchentliche Prüfübersicht als selbst anzulegende Automatisierung"
 	],
 	"outcomes": [
-		"Einen Export aus dem Kanzleisystem einlesen — die Prüf-engine prüft gegen die hinterlegten Regeln",
-		"Jeder Prüfhinweis nennt die Regel, die ihn ausgelöst hat, und die Zahlen dahinter",
-		"Der Assistent formuliert den Prüfhinweis, die fachliche Bewertung bleibt beim Steuerberater",
+		"Dateneingänge aus dem Kanzleisystem erfassen und je Prüflauf zusammenhalten",
+		"Jeder Prüfhinweis nennt die zugehörige Regel und die Zahlen dahinter",
+		"Der Assistent hilft beim Formulieren des Prüfhinweises, die fachliche Bewertung bleibt beim Steuerberater",
 		"Der Prüflauf endet mit einer nachvollziehbaren Prüfliste, nicht mit einer automatischen Entscheidung"
 	],
 	"project": {
 		"name": "Steuerkanzlei: Plausibilitäts- und Prüfplattform",
-		"description": "Prüfengine für Steuererklärung, Fibu, Lohn, EÜR und Jahresabschluss: Regeln, Vorjahresvergleiche und Kennzahlen finden die Auffälligkeiten, der Assistent formuliert die Prüfhinweise, die fachliche Entscheidung bleibt beim Steuerberater.",
+		"description": "Manuelle Plausibilitätsprüfung für Steuererklärung, Fibu, Lohn, EÜR und Jahresabschluss: Sie halten Regeln, Auffälligkeiten und Prüfstatus fest, die fachliche Entscheidung bleibt beim Steuerberater. Die App prüft Zahlen nicht selbst.",
 		"meta": {
 			"app_builder": {
 				"enabled": true,
 				"title": "Steuerkanzlei: Plausibilitäts- und Prüfplattform",
-				"summary": "Vom Export zur Prüfliste: Prüfläufe, Prüfregeln, Prüfhinweise und Prüfbericht an einem Ort — mit fachlicher Prüfung durch den Steuerberater.",
+				"summary": "Vom Export zur Prüfliste: Prüfläufe, Prüfregeln, Prüfhinweise und Prüfbericht an einem Ort, manuell geprüft durch den Steuerberater.",
 				"primary_view_key": "prueflaeufe-board",
 				"view_keys": [
 					"prueflaeufe-board",
@@ -150,14 +149,14 @@
 				"dashboard_notes": [
 					{
 						"id": "pruefprinzip",
-						"title": "So arbeitet die Prüfengine",
-						"body": "Erst die Regeln, dann das Sprachmodell: Die Prüfengine prüft mit hinterlegten Regeln, Kennzahlen und Vorjahresvergleichen — die Auffälligkeit rechnet die Engine, nicht das Sprachmodell. Der Assistent formuliert daraus einen verständlichen Prüfhinweis mit der auslösenden Regel und den Zahlen. Die fachliche Bewertung und die Entscheidung bleiben immer beim Steuerberater.",
+						"title": "So arbeiten Sie mit der Prüfliste",
+						"body": "Diese App prüft keine Zahlen automatisch. Vergleichen Sie die Werte anhand der hinterlegten Regeln selbst, legen Sie je Auffälligkeit einen Prüfhinweis mit Regel und Zahlen an und führen Sie ihn über „Zur fachlichen Prüfung“ und „Geklärt“. Ein Assistent kann beim Formulieren helfen; seine Angaben sind zu kontrollieren. Die fachliche Bewertung und die Entscheidung bleiben immer beim Steuerberater.",
 						"style": "info"
 					},
 					{
 						"id": "datenquellen",
 						"title": "Kanzleisystem bleibt führend",
-						"body": "Die Plattform ersetzt kein Kanzleisystem. Daten kommen als Exporte herein (Fibu, Lohn, Steuer, Jahresabschluss, DMS), die Prüfengine liest und prüft sie dort. Die Buchung, die Meldung und die Fristenbearbeitung bleiben im Kanzleisystem — die Plattform bereitet vor, sie entscheidet nicht über Mandantendaten.",
+						"body": "Die Plattform ersetzt kein Kanzleisystem. Exporte (Fibu, Lohn, Steuer, Jahresabschluss, DMS) hängen Sie selbst als Dateneingang an; die App liest ihre Zahlen nicht aus. Die Buchung, die Meldung und die Fristenbearbeitung bleiben im Kanzleisystem — die Plattform bereitet vor, sie entscheidet nicht über Mandantendaten.",
 						"style": "info"
 					},
 					{
@@ -240,7 +239,7 @@
 				"rule_record_type_key": "pruefregel",
 				"input_record_type_key": "dateneingang",
 				"phases": ["Offen", "In Prüfung", "Bericht erstellt", "Fachlich geprüft", "Abgeschlossen"],
-				"agent_rules": "Neue Dateneingänge (Kanzleisystem-Exporte) lesen: Prüflauf je Mandant und Bereich anlegen, Dateneingang als Record mit Relation speichern. Erst die hinterlegten Prüfregeln und Vorjahresvergleiche anwenden, dann den Prüfhinweis anlegen — jeder Hinweis nennt die auslösende Regel, die Zahlen und den konkreten Prüfauftrag. Bei Unklarheiten nie raten, sondern den fehlenden Punkt als Rückfrage an den Mandanten formulieren. Die fachliche Bewertung und die Entscheidung bleiben immer beim Steuerberater — die Prüfengine bereitet vor, sie entscheidet nicht. Prüfhinweise nie an externe Dienste übergeben; nur abstrahierte Fachfragen an Fachwissensdienste.",
+				"agent_rules": "Neue Dateneingänge (Kanzleisystem-Exporte) lesen: Prüflauf je Mandant und Bereich anlegen, Dateneingang als Record mit Relation speichern. Es gibt keine automatische Prüfung: Werte nur anhand vorliegender Zahlen mit den hinterlegten Regeln vergleichen und jeden Hinweis als Entwurf mit Regel, Zahlen und konkretem Prüfauftrag anlegen. Bei Unklarheiten nie raten, sondern den fehlenden Punkt als Rückfrage an den Mandanten formulieren. Die fachliche Bewertung und die Entscheidung bleiben immer beim Steuerberater — der Assistent bereitet vor, er entscheidet nicht. Prüfhinweise nie an externe Dienste übergeben; nur abstrahierte Fachfragen an Fachwissensdienste.",
 				"pulse": {
 					"suggested_rrule": "FREQ=WEEKLY;BYDAY=MO;BYHOUR=7;BYMINUTE=30",
 					"prompt": "Erstelle die wöchentliche Prüfübersicht für diese App: Prüfläufe mit Status „Bericht erstellt“, offene Prüfhinweise je Mandant mit auslösender Regel und Zahlen, und Prüfhinweise, die eine fachliche Entscheidung brauchen. Nenne je Punkt Mandant, Bereich und nächsten Schritt."
@@ -295,7 +294,7 @@
 			"key": "pruefhinweis",
 			"name": "Prüfhinweis",
 			"kind": "record",
-			"description": "Eine Auffälligkeit, die eine Prüfregel oder ein Vorjahresvergleich gefunden hat — mit der auslösenden Regel, den Zahlen und dem konkreten Prüfauftrag.",
+			"description": "Eine bei der Prüfung festgestellte Auffälligkeit, mit zugehöriger Regel, den Zahlen und dem konkreten Prüfauftrag.",
 			"fields": [
 				{
 					"key": "prueflauf",
@@ -364,7 +363,7 @@
 			"key": "pruefregel",
 			"name": "Prüfregel",
 			"kind": "entity",
-			"description": "Eine hinterlegte Prüfregel mit Prüfschritt und Schwellenwert — das Regelwerk, gegen das die Prüfengine prüft.",
+			"description": "Eine hinterlegte Prüfregel mit Prüfschritt und Schwellenwert, als Vorgabe für die manuelle Prüfung.",
 			"fields": [
 				{
 					"key": "bereich",
@@ -631,7 +630,7 @@
 			"type": "form",
 			"record_type_key": "prueflauf",
 			"layout": {
-				"form_intro": "Eröffnen Sie einen Prüflauf für einen Mandanten und einen Prüfbereich. Die Prüfregeln und Vorjahresvergleiche laufen gegen den angelegten Prüflauf.",
+				"form_intro": "Eröffnen Sie einen Prüflauf für einen Mandanten und einen Prüfbereich. Prüfen Sie anschließend anhand der hinterlegten Regeln und erfassen Sie Auffälligkeiten als Prüfhinweise.",
 				"columns": [
 					"title",
 					"value:mandant",
@@ -770,7 +769,7 @@
 				"mandant": { "record_key": "mandant-bau-gmbh" },
 				"bereich": "Jahresabschluss",
 				"pruefzeitraum": "GJ 2026, Vorjahr 2025",
-				"pruefbericht": "Prüflauf gegen 8 aktive Prüfregeln. 41 Bilanz- und GuV-Positionen geprüft, 4 Auffälligkeiten mit Regel und Zahlen. Forderungen an Gesellschafter: Vorjahr 18.400 €, aktuell 96.500 € (+78.100 €) — Entstehungsgrund, vertragliche Grundlagen und steuerliche Behandlung fachlich prüfen. Rohertragsmarge gesunken (31,2 % → 24,1 %), Sonstige Verbindlichkeiten entfallen, Rückstellungen erhöht.",
+				"pruefbericht": "Beispieleintrag. 41 Bilanz- und GuV-Positionen manuell verglichen, 4 Auffälligkeiten mit Regel und Zahlen. Forderungen an Gesellschafter: Vorjahr 18.400 €, aktuell 96.500 € (+78.100 €) — Entstehungsgrund, vertragliche Grundlagen und steuerliche Behandlung fachlich prüfen. Rohertragsmarge gesunken (31,2 % → 24,1 %), Sonstige Verbindlichkeiten entfallen, Rückstellungen erhöht.",
 				"fachliche_pruefung": "Zuständig: Steuerberater. Prüflauf ist vorbereitet, die fachliche Bewertung und die Entscheidung bleiben beim Steuerberater.",
 				"zustaendig": "StB Frau Weber"
 			}
@@ -785,7 +784,7 @@
 				"mandant": { "record_key": "mandant-handwerk-gmbh-co" },
 				"bereich": "Lohn",
 				"pruefzeitraum": "Januar–September 2026",
-				"pruefbericht": "Monatsabrechnungen gegen Vormonat und Vorjahr geprüft. Zwei Einmalzahlungen (Januar, Juli) und eine Änderung der Sozialversicherungspflicht erkannt. Die fachliche Bewertung und die Entscheidung bleiben beim Steuerberater.",
+				"pruefbericht": "Beispieleintrag. Monatsabrechnungen gegen Vormonat und Vorjahr verglichen. Zwei Einmalzahlungen (Januar, Juli) und eine Änderung der Sozialversicherungspflicht notiert. Die fachliche Bewertung und die Entscheidung bleiben beim Steuerberater.",
 				"fachliche_pruefung": "Zuständig: StB Herr Kaya. Prüflauf ist vorbereitet, die fachliche Bewertung und die Entscheidung bleiben beim Steuerberater.",
 				"zustaendig": "StB Herr Kaya"
 			}
@@ -800,7 +799,7 @@
 				"mandant": { "record_key": "mandant-notar" },
 				"bereich": "EÜR",
 				"pruefzeitraum": "GJ 2026, Vorjahr 2025",
-				"pruefbericht": "Erster Regelabgleich läuft: Kostenpositionen werden gegen das Vorjahr geprüft. Eine außergewöhnliche Veränderung ist bereits als Prüfhinweis erfasst.",
+				"pruefbericht": "Beispieleintrag. Kostenpositionen sind gegen das Vorjahr zu prüfen. Eine außergewöhnliche Veränderung ist bereits als Prüfhinweis erfasst.",
 				"fachliche_pruefung": "Zuständig: StB Frau Weber. Prüflauf ist angelegt, die fachliche Bewertung und die Entscheidung bleiben beim Steuerberater.",
 				"zustaendig": "StB Frau Weber"
 			}
@@ -830,7 +829,7 @@
 				"mandant": { "record_key": "mandant-bau-gmbh" },
 				"bereich": "Finanzbuchhaltung",
 				"pruefzeitraum": "Q3 2026, Vorjahr Q3 2025",
-				"pruefbericht": "Quartalsbuchungen gegen das Vorjahr geprüft: neue oder ungewöhnliche Konten, hohe Einzelbuchungen, Umsatz- und Rohertragsentwicklung, Debitoren und Kreditoren sowie USt-Steuerschlüssel. Das Quartal läuft im Regelabgleich; die Rohertragsentwicklung ist im Jahresabschluss-Prüflauf als Prüfhinweis erfasst.",
+				"pruefbericht": "Quartalsbuchungen gegen das Vorjahr geprüft: neue oder ungewöhnliche Konten, hohe Einzelbuchungen, Umsatz- und Rohertragsentwicklung, Debitoren und Kreditoren sowie USt-Steuerschlüssel. Die Prüfung des Quartals läuft; die Rohertragsentwicklung ist im Jahresabschluss-Prüflauf als Prüfhinweis erfasst.",
 				"fachliche_pruefung": "Zuständig: StB Herr Kaya. Prüflauf läuft, die fachliche Bewertung und die Entscheidung bleiben beim Steuerberater.",
 				"zustaendig": "StB Herr Kaya"
 			}
@@ -851,7 +850,7 @@
 				"aktueller_wert": 96500,
 				"veraenderung": "+78.100 € (+424 %)",
 				"pruefauftrag": "Erhebliche Veränderung gegenüber dem Vorjahr. Entstehungsgrund, vertragliche Grundlagen und steuerliche Behandlung fachlich prüfen.",
-				"wuerdigung": "Zuständig: StB Frau Weber. Die Prüfengine hat die Abweichung erkannt, die fachliche Bewertung und die Entscheidung bleiben beim Steuerberater.",
+				"wuerdigung": "Zuständig: StB Frau Weber. Die fachliche Bewertung steht noch aus; die Entscheidung bleibt beim Steuerberater.",
 				"zustaendig": "StB Frau Weber"
 			}
 		},
@@ -871,7 +870,7 @@
 				"aktueller_wert": 24.1,
 				"veraenderung": "-7,1 Prozentpunkte",
 				"pruefauftrag": "Rohertragsmarge gesunken. Ursache (Preis, Material, Produktmix) prüfen und die Plausibilität der neuen Marge fachlich bewerten.",
-				"wuerdigung": "Zuständig: StB Herr Kaya. Die Prüfengine hat die Abweichung erkannt, die fachliche Bewertung und die Entscheidung bleiben beim Steuerberater.",
+				"wuerdigung": "Zuständig: StB Herr Kaya. Die fachliche Bewertung steht noch aus; die Entscheidung bleibt beim Steuerberater.",
 				"zustaendig": "StB Herr Kaya"
 			}
 		},
@@ -891,7 +890,7 @@
 				"aktueller_wert": 4800,
 				"veraenderung": "+4.800 € (Einmalzahlung)",
 				"pruefauftrag": "Einmalzahlung im Juli. Einmaligkeit, arbeitsvertragliche Grundlage und sozialversicherungsrechtliche Behandlung prüfen.",
-				"wuerdigung": "Zuständig: StB Herr Kaya. Die Prüfengine hat die Abweichung erkannt, die fachliche Bewertung und die Entscheidung bleiben beim Steuerberater.",
+				"wuerdigung": "Zuständig: StB Herr Kaya. Die fachliche Bewertung steht noch aus; die Entscheidung bleibt beim Steuerberater.",
 				"zustaendig": "StB Herr Kaya"
 			}
 		},
@@ -911,7 +910,7 @@
 				"aktueller_wert": 0,
 				"veraenderung": "-14.800 € (Vorjahresposition entfällt)",
 				"pruefauftrag": "Vorjahresposition entfallen. Grund für den Wegfall und die Auswirkung auf die Ertragslage prüfen.",
-				"wuerdigung": "Zuständig: StB Frau Weber. Die Prüfengine hat die Abweichung erkannt, die fachliche Bewertung und die Entscheidung bleiben beim Steuerberater.",
+				"wuerdigung": "Zuständig: StB Frau Weber. Die fachliche Bewertung steht noch aus; die Entscheidung bleibt beim Steuerberater.",
 				"zustaendig": "StB Frau Weber"
 			}
 		},
@@ -931,7 +930,7 @@
 				"aktueller_wert": 68500,
 				"veraenderung": "+26.500 € (+63 %)",
 				"pruefauftrag": "Rückstellungen deutlich erhöht. Anlass, Umfang und Passung zur wirtschaftlichen Lage des Mandanten fachlich prüfen.",
-				"wuerdigung": "Zuständig: StB Frau Weber. Die Prüfengine hat die Abweichung erkannt, die fachliche Bewertung und die Entscheidung bleiben beim Steuerberater.",
+				"wuerdigung": "Zuständig: StB Frau Weber. Die fachliche Bewertung steht noch aus; die Entscheidung bleibt beim Steuerberater.",
 				"zustaendig": "StB Frau Weber"
 			}
 		},
@@ -984,7 +983,7 @@
 			"values": {
 				"quelle": "Kanzlei-Wiki",
 				"zeitraum": "Fassung 04/2026",
-				"inhalt": "Interne Checkliste mit Prüfpunkten je Bilanz- und GuV-Position — die Grundlage der hinterlegten Prüfregeln. Die berechtigte Wissenssuche antwortet mit Quellenangabe aus den freigegebenen Kanzleiquellen; was jemand im Kanzleisystem nicht sehen dürfte, sieht er auch hier nicht.",
+				"inhalt": "Interne Checkliste mit Prüfpunkten je Bilanz- und GuV-Position — die Grundlage der hinterlegten Prüfregeln.",
 				"prueflauf": { "record_key": "prueflauf-bau-gmbh" }
 			}
 		},
@@ -1004,10 +1003,10 @@
 				"aktueller_wert": 27400,
 				"veraenderung": "+17.600 € (+180 %)",
 				"pruefauftrag": "Außergewöhnliche Veränderung gegenüber dem Vorjahr. Anlass, Zuordnung und Abzugsfähigkeit der Position fachlich prüfen.",
-				"wuerdigung": "Zuständig: StB Frau Weber. Die Prüfengine hat die Abweichung erkannt, die fachliche Bewertung und die Entscheidung bleiben beim Steuerberater.",
+				"wuerdigung": "Zuständig: StB Frau Weber. Die fachliche Bewertung steht noch aus; die Entscheidung bleibt beim Steuerberater.",
 				"zustaendig": "StB Frau Weber"
 			}
 		}
 	],
-	"version": "1.0.0"
+	"version": "1.1.0"
 }

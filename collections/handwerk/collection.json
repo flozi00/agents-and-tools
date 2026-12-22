@@ -1,0 +1,31 @@
+{
+	"id": "handwerk",
+	"name": "Handwerk & Bau",
+	"version": "1.0.0",
+	"description": "Zuständig für den Weg vom Aufmaß zur Abnahme: Mengen und Angebot rechnen, Baustellenprotokoll schreiben, Mängel verfolgen und die Abnahme vorbereiten. Nutzen für Handwerksbetriebe und Bauleitung im Büro und auf der Baustelle. Nicht für Rechts- oder Steuerberatung, Statik oder verbindliche Zusagen.",
+	"assistants": [
+		"handwerk-angebot-aufmass",
+		"handwerk-baustellenprotokoll",
+		"handwerk-abnahme"
+	],
+	"apps": ["handwerk-aufmass-rechner", "handwerk-maengel-board"],
+	"examples": {
+		"face": "Bau",
+		"knowledge": {
+			"name": "Beispielwissen {{company}} {{face}}",
+			"description": "Erfundene Unterlagen eines Beispielbetriebs: Preisliste, eigene Aufmaßregeln, ein Baustellenprotokoll und ein Abnahmeprotokoll.",
+			"documents": [
+				"ueber-diese-beispiele",
+				"preisliste-innenausbau",
+				"eigene-aufmassregeln",
+				"beispiel-baustellenprotokoll",
+				"beispiel-abnahmeprotokoll"
+			],
+			"assistants": [
+				"handwerk-angebot-aufmass",
+				"handwerk-baustellenprotokoll",
+				"handwerk-abnahme"
+			]
+		}
+	}
+}

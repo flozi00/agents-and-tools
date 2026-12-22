@@ -1,0 +1,28 @@
+{
+	"id": "vertrieb",
+	"name": "Vertrieb",
+	"version": "1.0.0",
+	"description": "Zuständig für den B2B-Vertriebsalltag: Gespräche nachbereiten, Angebote nach Preisregeln entwerfen, Einwände vorbereiten und E-Mails formulieren. Nutzen für Außendienst und Innendienst. Nicht für verbindliche Zusagen oder Rabatte ohne Freigabe.",
+	"assistants": [
+		"vertrieb-nachbereitung",
+		"vertrieb-angebot",
+		"vertrieb-einwandbehandlung",
+		"email-profi"
+	],
+	"apps": ["crm-deal-pipeline", "knowledge-search-portal"],
+	"examples": {
+		"face": "Vertrieb",
+		"knowledge": {
+			"name": "Beispielwissen {{company}} {{face}}",
+			"description": "Produktblatt mit Preisregeln, Battle Card, Idealkundenprofil und Vertriebsprozess eines Beispielunternehmens.",
+			"documents": [
+				"ueber-diese-beispiele",
+				"produktblatt-und-preisregeln",
+				"battle-card-wettbewerb",
+				"idealkundenprofil",
+				"vertriebsprozess-und-crm"
+			],
+			"assistants": ["vertrieb-nachbereitung", "vertrieb-angebot", "vertrieb-einwandbehandlung"]
+		}
+	}
+}

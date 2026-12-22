@@ -1,8 +1,17 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+	cpSync,
+	mkdtempSync,
+	mkdirSync,
+	readFileSync,
+	readdirSync,
+	rmSync,
+	writeFileSync
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { generateIndex } from '../scripts/generate_index.mjs';
 import { checkTools } from '../scripts/check_tools.mjs';
 import { addApp, appId } from '../scripts/add_app.mjs';
@@ -89,7 +98,8 @@ test('standalone index preserves Python metadata and adds an explicit native for
 				requirements: 'requests'
 			}
 		],
-		apps: []
+		apps: [],
+		collections: []
 	});
 	assert.equal(
 		readFileSync(join(root, 'index.json'), 'utf8'),
@@ -312,6 +322,295 @@ test('index lists the skill libraries an assistant brings and refuses other addr
 		write(refused, 'assistants/anwalt/assistant.json', assistant(libraries));
 		assert.throws(() => generateIndex(refused), /skill/);
 	}
+});
+
+const vibe = {
+	format: 'vibe-app-v1',
+	id: 'board',
+	name: 'Board',
+	version: '1.0.0',
+	category: 'Legal',
+	description: 'Zuständig für … Nutzen bei … Nicht für …',
+	tags: ['Kanzlei'],
+	vibe_app: {
+		mode: 'vibe',
+		entry: 'App.svelte',
+		files: { 'App.svelte': '<p>Hi</p>', 'lib/helpers.js': 'export const a = 1;' },
+		operations: {},
+		capabilities: { knowledge_bases: false, sql_connector: false },
+		brand_profile_id: '',
+		knowledge_slots: [{ key: 'primary', label: 'Wissen', knowledge_base_id: null }]
+	},
+	migrations: [{ id: '001', description: 'Tabelle', sql: 'CREATE TABLE t (id INTEGER);' }]
+};
+
+function vibeApp(t, change = {}, vibeChange = {}) {
+	const root = fixture(t);
+	write(
+		root,
+		'apps/board/app.json',
+		JSON.stringify({ ...vibe, ...change, vibe_app: { ...vibe.vibe_app, ...vibeChange } })
+	);
+	return root;
+}
+
+test('index lists a vibe app with its format and leaves legacy app entries unchanged', (t) => {
+	const root = vibeApp(t);
+	write(root, 'apps/notary/app.json', JSON.stringify(app));
+	const result = generateIndex(root);
+	assert.deepEqual(result.apps, [
+		{
+			id: 'board',
+			name: 'Board',
+			description: vibe.description,
+			version: '1.0.0',
+			category: 'Legal',
+			format: 'vibe-app-v1'
+		},
+		{
+			id: 'notary',
+			name: 'Notary',
+			description: 'Property purchases',
+			version: '1.0.0',
+			category: 'Legal'
+		}
+	]);
+	assert.equal(Object.hasOwn(result.apps[1], 'format'), false);
+});
+
+test('index refuses vibe apps that are unknown, malformed or not portable', (t) => {
+	const many = Object.fromEntries(
+		Array.from({ length: 31 }, (_, index) => [`f${index}.js`, 'x'])
+	);
+	const slot = (extra) => ({ knowledge_slots: [{ key: 'primary', ...extra }] });
+	for (const [change, vibeChange] of [
+		[{ format: 'vibe-app-v2' }, {}],
+		[{ format: undefined, id: 'board' }, {}],
+		[{ id: 'other' }, {}],
+		[{ category: '' }, {}],
+		[{ name: '' }, {}],
+		[{ migrations: [] }, {}],
+		[{ migrations: [{ id: '001', description: 'x', sql: '' }] }, {}],
+		[{ access_grants: [] }, {}],
+		[{}, { entry: 'Missing.svelte' }],
+		[{}, { entry: 'lib/helpers.js' }],
+		[{}, { files: {} }],
+		[{}, { files: { 'App.svelte': 'x', '../evil.js': 'x' } }],
+		[{}, { files: { 'App.svelte': 'x', '/abs.js': 'x' } }],
+		[{}, { files: { 'App.svelte': 'x', 'run.sh': 'x' } }],
+		[{}, { files: { ...many, 'App.svelte': 'x' } }],
+		[{}, { capabilities: { sql_connector: true } }],
+		[{}, { brand_profile_id: 'brand-1' }],
+		[{}, slot({ knowledge_base_id: 'kb-1' })],
+		[{}, { knowledge_slots: [{ key: 'Bad Key' }] }],
+		[{}, { knowledge_slots: Array.from({ length: 9 }, (_, index) => ({ key: `s${index}` })) }]
+	]) {
+		const root = vibeApp(t, change, vibeChange);
+		write(root, 'index.json', 'previous');
+		assert.throws(() => generateIndex(root), undefined, JSON.stringify([change, vibeChange]));
+		assert.equal(readFileSync(join(root, 'index.json'), 'utf8'), 'previous');
+	}
+});
+
+test('a collection may list a vibe app', (t) => {
+	const root = vibeApp(t);
+	write(
+		root,
+		'assistants/notar/assistant.json',
+		JSON.stringify({
+			id: 'notar',
+			name: 'Notar',
+			description: 'Helper',
+			version: '1',
+			system_prompt: 'Help'
+		})
+	);
+	write(
+		root,
+		'collections/kanzlei/collection.json',
+		JSON.stringify({ ...collection, apps: ['board'], examples: undefined })
+	);
+	assert.deepEqual(generateIndex(root).collections[0].apps, ['board']);
+});
+
+const collection = {
+	id: 'kanzlei',
+	name: 'Kanzlei',
+	version: '1.0.0',
+	description: 'Zuständig für … Nutzen bei … Nicht für …',
+	assistants: ['notar'],
+	apps: ['notary'],
+	examples: {
+		face: 'Recht',
+		knowledge: {
+			name: 'Beispielwissen {{company}} {{face}}',
+			description: 'Erfundene Unterlagen.',
+			documents: ['ueber-diese-beispiele', 'playbook'],
+			assistants: ['notar']
+		}
+	}
+};
+
+function collectionFixture(t, change = {}) {
+	const root = fixture(t);
+	write(root, 'apps/notary/app.json', JSON.stringify(app));
+	write(
+		root,
+		'assistants/notar/assistant.json',
+		JSON.stringify({
+			id: 'notar',
+			name: 'Notar',
+			description: 'Helper',
+			version: '1',
+			system_prompt: 'Help'
+		})
+	);
+	write(root, 'collections/kanzlei/collection.json', JSON.stringify({ ...collection, ...change }));
+	write(root, 'collections/kanzlei/examples/ueber-diese-beispiele.md', '# Über\n');
+	write(root, 'collections/kanzlei/examples/playbook.md', '# Playbook {{company}}\n');
+	return root;
+}
+
+test('index lists a valid collection with its assistants, apps and example flag', (t) => {
+	const result = generateIndex(collectionFixture(t));
+	assert.deepEqual(result.collections, [
+		{
+			id: 'kanzlei',
+			name: 'Kanzlei',
+			description: collection.description,
+			version: '1.0.0',
+			assistants: ['notar'],
+			apps: ['notary'],
+			has_examples: true
+		}
+	]);
+	const withoutExamples = generateIndex(
+		collectionFixture(t, { examples: undefined, apps: [] })
+	).collections[0];
+	assert.equal(withoutExamples.has_examples, false);
+	assert.deepEqual(withoutExamples.apps, []);
+});
+
+test('index refuses a collection with unknown ids, unknown keys, missing examples or a bad id', (t) => {
+	for (const change of [
+		{ assistants: ['missing'] },
+		{ assistants: [] },
+		{ assistants: ['notar', 'notar'] },
+		{ apps: ['missing'] },
+		{ apps: 'notary' },
+		{ unknown: true },
+		{ id: 'other' },
+		{ name: '' },
+		{ description: '  ' },
+		{ version: undefined },
+		{ examples: null },
+		{ examples: { ...collection.examples, extra: 1 } },
+		{ examples: { face: 'Recht' } },
+		{ examples: { ...collection.examples, face: '' } },
+		{
+			examples: {
+				...collection.examples,
+				knowledge: { ...collection.examples.knowledge, documents: ['missing-file'] }
+			}
+		},
+		{
+			examples: {
+				...collection.examples,
+				knowledge: { ...collection.examples.knowledge, documents: ['Bad Name'] }
+			}
+		},
+		{
+			examples: {
+				...collection.examples,
+				knowledge: { ...collection.examples.knowledge, documents: [] }
+			}
+		},
+		{
+			examples: {
+				...collection.examples,
+				knowledge: { ...collection.examples.knowledge, assistants: ['other-assistant'] }
+			}
+		},
+		{
+			examples: {
+				...collection.examples,
+				knowledge: { ...collection.examples.knowledge, extra: [] }
+			}
+		}
+	]) {
+		const root = collectionFixture(t, change);
+		write(root, 'index.json', 'previous');
+		assert.throws(() => generateIndex(root), undefined, JSON.stringify(change));
+		assert.equal(readFileSync(join(root, 'index.json'), 'utf8'), 'previous');
+	}
+	const emptyDocument = collectionFixture(t);
+	write(emptyDocument, 'collections/kanzlei/examples/playbook.md', ' \n');
+	assert.throws(() => generateIndex(emptyDocument), /missing or empty/);
+	const badDirectory = collectionFixture(t);
+	write(badDirectory, 'collections/Bad_Id/collection.json', JSON.stringify(collection));
+	assert.throws(() => generateIndex(badDirectory), /kebab-case/);
+});
+
+test('index enforces the server limits and the placeholder company name for example content', (t) => {
+	const knowledge = (change) => ({
+		examples: {
+			...collection.examples,
+			knowledge: { ...collection.examples.knowledge, ...change }
+		}
+	});
+	const many = Array.from({ length: 13 }, (_, index) => `dokument-${index}`);
+	const tooMany = collectionFixture(t, knowledge({ documents: many }));
+	for (const name of many) write(tooMany, `collections/kanzlei/examples/${name}.md`, '# Text\n');
+	assert.throws(() => generateIndex(tooMany), /at most 12/);
+	const atLimit = collectionFixture(t, knowledge({ documents: many.slice(0, 12) }));
+	for (const name of many) write(atLimit, `collections/kanzlei/examples/${name}.md`, '# Text\n');
+	assert.equal(generateIndex(atLimit).collections[0].has_examples, true);
+	const large = collectionFixture(t);
+	write(large, 'collections/kanzlei/examples/playbook.md', 'a'.repeat(1024 * 1024 + 1));
+	assert.throws(() => generateIndex(large), /larger than 1 MiB/);
+	const exact = collectionFixture(t);
+	write(exact, 'collections/kanzlei/examples/playbook.md', 'a'.repeat(1024 * 1024));
+	assert.equal(generateIndex(exact).collections.length, 1);
+	for (const change of [
+		{ examples: { ...collection.examples, face: 'imaginary-part' } },
+		knowledge({ name: 'Wissen Imaginary-Part' }),
+		knowledge({ description: 'Unterlagen der imaginary-part.' })
+	]) {
+		assert.throws(() => generateIndex(collectionFixture(t, change)), /imaginary-part/);
+	}
+	const named = collectionFixture(t);
+	write(named, 'collections/kanzlei/examples/playbook.md', '# Playbook der IMAGINARY-PART\n');
+	assert.throws(() => generateIndex(named), /imaginary-part/);
+});
+
+test('the committed index equals what the generator writes for the committed catalog', (t) => {
+	const source = fileURLToPath(new URL('../', import.meta.url));
+	const root = fixture(t);
+	cpSync(source, root, {
+		recursive: true,
+		filter: (path) => !/[\\/](\.git|node_modules)([\\/]|$)/.test(path)
+	});
+	generateIndex(root);
+	const bytes = (path) => readFileSync(path, 'utf8').replaceAll('\r', '');
+	assert.equal(bytes(join(root, 'index.json')), bytes(join(source, 'index.json')));
+	const index = JSON.parse(readFileSync(join(source, 'index.json'), 'utf8'));
+	assert.deepEqual(
+		index.collections.map((entry) => entry.id),
+		[
+			'handwerk',
+			'it-service',
+			'kanzlei',
+			'kommune',
+			'marketing',
+			'praxis',
+			'produktion',
+			'steuerkanzlei',
+			'versicherung',
+			'vertrieb',
+			'wissensassistent',
+			'wissensassistent-anbieter'
+		]
+	);
 });
 
 test('add_app turns an exported app into a portable catalog entry', (t) => {

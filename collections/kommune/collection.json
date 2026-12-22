@@ -1,0 +1,32 @@
+{
+	"id": "kommune",
+	"name": "Kommune & Verwaltung",
+	"version": "1.0.0",
+	"description": "Zuständig für den Verwaltungsalltag: Gremiensitzungen vor- und nachbereiten, Anträge verfolgen, Bürgeranfragen mit Quelle beantworten und Beschaffungen vorbereiten. Nutzen für Sachbearbeitung, Sitzungsdienst und Fachämter. Nicht für Beschlüsse, Entscheidungen über Anträge, Zuschläge oder Rechtsberatung.",
+	"assistants": [
+		"kommune-buergeranfrage",
+		"kommune-sitzungsvorbereitung",
+		"kommune-vergabe"
+	],
+	"apps": ["kommune-sitzungs-cockpit", "kommune-antrags-tracker"],
+	"examples": {
+		"face": "Verwaltung",
+		"knowledge": {
+			"name": "Beispielwissen {{company}} {{face}}",
+			"description": "Erfundene Unterlagen einer Beispielverwaltung: Ratsvorlage, Auszug einer Geschäftsordnung, Gebührenverzeichnis, Leistungsbeschreibung und interne Vergaberegeln.",
+			"documents": [
+				"ueber-diese-beispiele",
+				"ratsvorlage-fahrradabstellanlagen",
+				"geschaeftsordnung-auszug",
+				"gebuehrenverzeichnis-beispiel",
+				"leistung-bewohnerparkausweis",
+				"vergaberichtlinie-intern"
+			],
+			"assistants": [
+				"kommune-buergeranfrage",
+				"kommune-sitzungsvorbereitung",
+				"kommune-vergabe"
+			]
+		}
+	}
+}

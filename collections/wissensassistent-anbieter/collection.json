@@ -1,0 +1,17 @@
+{
+	"id": "wissensassistent-anbieter",
+	"name": "Wissensassistent für Anbieter",
+	"version": "1.0.0",
+	"description": "Zuständig für IT-Dienstleister, die Wissensassistenten für Kunden entwerfen und betreiben: technische Entscheidungen, Kundenübersicht mit Trennung der Daten, Kosten, Antwortzeit und Kennzahlen. Nutzen für Planung und Betrieb. Nicht für Rechtsberatung, Zusagen an Kunden oder Zugriffe auf Kundensysteme.",
+	"assistants": [
+		"wissensassistent-architektur",
+		"wissensassistent-mandant",
+		"wissensassistent-betrieb"
+	],
+	"apps": [
+		"architektur-entscheidungsboard",
+		"mandanten-cockpit",
+		"kosten-latenz-simulator",
+		"wissens-cockpit"
+	]
+}
