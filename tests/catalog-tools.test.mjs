@@ -604,6 +604,7 @@ test('the committed index equals what the generator writes for the committed cat
 			'marketing',
 			'praxis',
 			'produktion',
+			'steuerkanzlei',
 			'versicherung',
 			'vertrieb'
 		]

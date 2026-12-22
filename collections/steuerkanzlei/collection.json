@@ -1,0 +1,45 @@
+{
+	"id": "steuerkanzlei",
+	"name": "Steuerkanzlei",
+	"version": "1.0.0",
+	"description": "Zuständig für vorbereitende Arbeit in der Steuerkanzlei: Plausibilitätsprüfung, Lohnabgleich, Bescheidvergleich, Kontierungsvorschläge, Kanzleiwissen und Mandantenschreiben. Nutzen für Steuerberaterinnen, Steuerberater und Mitarbeitende neben dem Kanzleisystem. Nicht für Buchungen, Übermittlungen, Freigaben oder die fachliche Entscheidung.",
+	"assistants": [
+		"steuerkanzlei-pruefung",
+		"steuerkanzlei-lohn",
+		"steuerkanzlei-bescheid",
+		"steuerkanzlei-kontierung",
+		"steuerkanzlei-wissen",
+		"steuerkanzlei-kommunikation"
+	],
+	"apps": [
+		"steuerkanzlei-plausibilitaet",
+		"steuerkanzlei-kontierung",
+		"ki-verzeichnis",
+		"knowledge-search-portal"
+	],
+	"examples": {
+		"face": "Steuerberatung",
+		"knowledge": {
+			"name": "Beispielwissen {{company}} {{face}}",
+			"description": "Erfundene Unterlagen einer Beispiel-Steuerkanzlei: Handbuch zur Plausibilitätsprüfung, Prüfregeln, Kontierungsleitfaden, Muster, KI-Richtlinie und ein Beispiel-Prüfbericht.",
+			"documents": [
+				"ueber-diese-beispiele",
+				"kanzleihandbuch-plausibilitaet",
+				"pruefregeln-jahresabschluss",
+				"altbestand-widerspruch",
+				"kontierungsleitfaden",
+				"muster-mandantenanschreiben",
+				"ki-richtlinie",
+				"pruefbericht-beispiel"
+			],
+			"assistants": [
+				"steuerkanzlei-pruefung",
+				"steuerkanzlei-lohn",
+				"steuerkanzlei-bescheid",
+				"steuerkanzlei-kontierung",
+				"steuerkanzlei-wissen",
+				"steuerkanzlei-kommunikation"
+			]
+		}
+	}
+}

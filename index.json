@@ -249,6 +249,67 @@
       ]
     },
     {
+      "id": "steuerkanzlei-bescheid",
+      "name": "Steuerkanzlei: Bescheidprüfung",
+      "description": "Zuständig für den Abgleich eines Steuerbescheids mit Erklärung und Berechnung. Nutzen für Abweichungen mit Differenz, Prüfauftrag und Entwurf einer Rückfrage. Nicht für die verbindliche Fristberechnung, die Entscheidung über Rechtsbehelfe oder den Versand.",
+      "version": "1.0.0",
+      "tools": [
+        "calculator"
+      ]
+    },
+    {
+      "id": "steuerkanzlei-kommunikation",
+      "name": "Steuerkanzlei: Mandantenschreiben",
+      "description": "Zuständig für Entwürfe von Mandantenschreiben, Listen fehlender Unterlagen mit Erinnerung und Aktennotizen. Nutzen für verständliche Rückfragen aus Prüfhinweisen und Stichworten. Nicht für den Versand, verbindliche Fristen oder steuerliche Bewertungen.",
+      "version": "1.0.0",
+      "tools": []
+    },
+    {
+      "id": "steuerkanzlei-kontierung",
+      "name": "Steuerkanzlei: Kontierungsvorschlag",
+      "description": "Zuständig für Kontierungsvorschläge aus Regeln und Buchungshistorie. Nutzen, um bekannte Fälle wiederzuerkennen und unbekannte mit Begründung zur Entscheidung vorzulegen. Nicht für Buchungen, die Belegprüfung oder die steuerliche Entscheidung.",
+      "version": "1.0.0",
+      "tools": [
+        "table_analysis"
+      ],
+      "apps": [
+        "steuerkanzlei-kontierung"
+      ]
+    },
+    {
+      "id": "steuerkanzlei-lohn",
+      "name": "Steuerkanzlei: Lohnabgleich",
+      "description": "Zuständig für den Monats- und Jahresvergleich pseudonymisierter Lohnauswertungen. Nutzen für Abweichungen, Einmalzahlungen und fehlende Positionen mit Rechenweg und Prüfauftrag. Nicht für Namen von Beschäftigten, Abrechnungen, Meldungen oder die fachliche Bewertung.",
+      "version": "1.0.0",
+      "tools": [
+        "table_analysis",
+        "calculator"
+      ]
+    },
+    {
+      "id": "steuerkanzlei-pruefung",
+      "name": "Steuerkanzlei: Prüfung",
+      "description": "Zuständig für die Plausibilitätsprüfung angehängter Auszüge aus Finanzbuchhaltung, EÜR, Jahresabschluss und Steuererklärung. Nutzen für Vorjahresvergleiche mit Rechenweg, Auffälligkeiten und Prüfaufträge. Nicht für Buchungen, Übermittlungen, Freigaben oder die fachliche Bewertung.",
+      "version": "1.0.0",
+      "tools": [
+        "table_analysis",
+        "calculator"
+      ],
+      "apps": [
+        "steuerkanzlei-plausibilitaet"
+      ]
+    },
+    {
+      "id": "steuerkanzlei-wissen",
+      "name": "Steuerkanzlei: Kanzleiwissen",
+      "description": "Zuständig für Fragen an das angehängte Kanzleiwissen mit Dokument und Abschnitt als Quelle. Nutzen für Handbuch, Prüfregeln und Arbeitsanweisungen; Lücken und Widersprüche werden benannt. Nicht für Auskünfte ohne Quelle oder verbindliche Steuerberatung.",
+      "version": "1.0.0",
+      "tools": [],
+      "apps": [
+        "knowledge-search-portal"
+      ]
+    },
+    {
       "id": "tabellen-analyst",
       "name": "Tabellen-Analyst",
       "description": "Zuständig für angehängte Excel-, CSV- und PDF-Tabellen. Nutzen für Datenprofile, Pivot-Auswertungen, Zeitreihen und statistische Tests. Nicht für unbelegte Schätzungen oder Änderungen an Quelldateien.",
@@ -543,6 +604,14 @@
       "format": "vibe-app-v1"
     },
     {
+      "id": "ki-verzeichnis",
+      "name": "KI-Verzeichnis",
+      "description": "Zuständig für das Verzeichnis der KI-Anwendungen einer Organisation: Zweck, Datenarten, Anbieter, Betrieb, eigene Risikoeinschätzung, Freigabe, Verantwortliche, Prüftermine, Richtlinienstände und Schulungen. Nutzen, um zu sehen, welche Anwendungen Mandanten-, Kunden- oder personenbezogene Daten verarbeiten und welche Prüfungen und Schulungen offen sind. Nicht als Nachweis der Konformität, nicht für die rechtliche Einstufung nach der KI-Verordnung der EU und nicht zur Leistungsbewertung. Speichert Schulungsstände mit Namen von Beschäftigten, die nur bearbeitende Personen sehen.",
+      "version": "1.0.0",
+      "category": "Governance",
+      "format": "vibe-app-v1"
+    },
+    {
       "id": "knowledge-search-portal",
       "name": "Wissens-Suchportal",
       "description": "Zuständig für die Volltext- und Dokumentensuche über Ihre freigegebenen Wissensdatenbanken mit Lesemodus und Lesezeichen. Nutzen für Teams zum schnellen Nachschlagen von Handbüchern und Richtlinien; nicht zum Bearbeiten von Dokumenten. Speichert Lesezeichen je Benutzerkonto in der App-Datenbank. Lesezeichen anlegen und entfernen kann, wer die App bearbeiten darf; wer das darf, kann auch alle App-Daten lesen.",
@@ -619,6 +688,22 @@
       "description": "Zuständig für die Planung von Projekten und Aufgaben über Backlog, In Arbeit, Prüfung und Erledigt mit Prioritäten, Verantwortlichen und Fälligkeitsdaten. Nutzen für Projekt- und Fachteams zur laufenden Aufgabensteuerung; nicht für Zeiterfassung oder Budgetabrechnung. Speichert Projektnamen, Aufgaben, Verantwortliche, Fälligkeitsdaten und Erstellernamen als gemeinsame Teamdaten in der isolierten App-Datenbank.",
       "version": "1.2.0",
       "category": "Productivity",
+      "format": "vibe-app-v1"
+    },
+    {
+      "id": "steuerkanzlei-kontierung",
+      "name": "Kontierung vorbereiten",
+      "description": "Zuständig für die Vorbereitung der Kontierung: Beleg erfassen oder als CSV einfügen, Konto und Steuerschlüssel aus Regel oder Historie vorschlagen, mit sichtbarem Rechenweg prüfen, von einer Person freigeben lassen und als CSV ausgeben. Nutzen in Steuerkanzleien und Buchhaltungen vor der Erfassung in der Kanzleisoftware. Die App bucht nicht, liest keine Belegbilder und ersetzt keine fachliche Beurteilung; führend bleibt die Kanzleisoftware. Speichert Belegdaten, Regeln, Verlauf und Namen der Bearbeitenden in der App-Datenbank, keine Dokumenttexte.",
+      "version": "1.0.0",
+      "category": "Tax",
+      "format": "vibe-app-v1"
+    },
+    {
+      "id": "steuerkanzlei-plausibilitaet",
+      "name": "Plausibilitäts-Prüfung",
+      "description": "Zuständig für rechnerische Plausibilitätsprüfungen aus CSV-Auszügen: Vorjahresvergleich, weggefallene und neue Positionen, Rohertragsquote, fehlende Werte und doppelte Konten mit änderbaren Regeln, Rechenweg, Prüfauftrag und Bearbeitungsstand. Nutzen für Steuerkanzleien bei Finanzbuchhaltung, EÜR, Jahresabschluss und Steuererklärung. Nicht für Buchungen, Übermittlungen, Freigaben oder die fachliche Entscheidung.",
+      "version": "1.0.0",
+      "category": "Tax",
       "format": "vibe-app-v1"
     },
     {
@@ -764,6 +849,27 @@
       "apps": [
         "produktion-pruefprotokoll",
         "produktion-capa-board"
+      ],
+      "has_examples": true
+    },
+    {
+      "id": "steuerkanzlei",
+      "name": "Steuerkanzlei",
+      "description": "Zuständig für vorbereitende Arbeit in der Steuerkanzlei: Plausibilitätsprüfung, Lohnabgleich, Bescheidvergleich, Kontierungsvorschläge, Kanzleiwissen und Mandantenschreiben. Nutzen für Steuerberaterinnen, Steuerberater und Mitarbeitende neben dem Kanzleisystem. Nicht für Buchungen, Übermittlungen, Freigaben oder die fachliche Entscheidung.",
+      "version": "1.0.0",
+      "assistants": [
+        "steuerkanzlei-pruefung",
+        "steuerkanzlei-lohn",
+        "steuerkanzlei-bescheid",
+        "steuerkanzlei-kontierung",
+        "steuerkanzlei-wissen",
+        "steuerkanzlei-kommunikation"
+      ],
+      "apps": [
+        "steuerkanzlei-plausibilitaet",
+        "steuerkanzlei-kontierung",
+        "ki-verzeichnis",
+        "knowledge-search-portal"
       ],
       "has_examples": true
     },
