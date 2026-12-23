@@ -165,6 +165,25 @@ a `vibe_app` object and `migrations`:
 - `migrations` is a non-empty list of `{id, description, sql}` that create the
   schema. They contain no seed rows and no real names.
 
+An app may bring forms in an optional top-level `forms` list (1 to 10). It must
+then list `"forms"` in `requires`, so that an older server refuses the app
+instead of installing it without them. Each form has a `key`, a `name`, a
+`definition` (the questions, as the forms builder of the App Studio stores
+them) and optionally:
+
+- `retention_days`: how long answers are kept.
+- `hand_over`: the setup of "Add to the app", with which an editor turns one
+  answer into an entry. It names a writing operation of the app and a source
+  for its params: `{"field": "<question>"}`, `{"value": …}`,
+  `{"answer_id": true}` (a stable id, so that a second try adds nothing twice),
+  `{"choose": {"operation", "value", "label"}}` (the editor picks a row) or
+  `{"ask": true}` (the editor types it). Optional `labels` name the params in
+  the reader's language: `{"site_id": "Baustelle"}`.
+
+An installed form is always closed. Who may fill it in, and the privacy notice
+a website form needs, are decided on the installation and are not part of the
+template. A newer version of an app does not change an installed copy.
+
 `index.json` lists such an app like a legacy app (`id`, `name`, `description`,
 `version`, `category`) plus `"format": "vibe-app-v1"`; legacy entries have no
 `format` key. Any other `format` value is refused.

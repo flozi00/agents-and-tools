@@ -2,10 +2,10 @@
 	"format": "vibe-app-v1",
 	"id": "handwerk-maengel-board",
 	"name": "Mängel-Board",
-	"version": "1.1.0",
-	"requires": ["batch", "dirty", "document", "extract", "files.read", "ui"],
+	"version": "1.2.0",
+	"requires": ["batch", "dirty", "document", "extract", "files.read", "forms", "ui"],
 	"category": "Construction",
-	"description": "Zuständig für Mängel je Baustelle: Gewerk, Ort, verantwortliche Person, Frist, Status, Verlauf und Abnahmevermerk, auch auf dem Telefon. Nutzen für Bauleitung und Handwerksbetriebe bei Begehung und Nacharbeit. Nicht für Fotos, rechtliche Fristberechnung oder die Abnahmeerklärung selbst.",
+	"description": "Zuständig für Mängel je Baustelle: Gewerk, Ort, verantwortliche Person, Frist, Status, Verlauf und Abnahmevermerk, auch auf dem Telefon. Mit Formular, über das andere Mängel melden. Nutzen für Bauleitung und Handwerksbetriebe bei Begehung und Nacharbeit. Nicht für Fotos, rechtliche Fristberechnung oder die Abnahmeerklärung selbst.",
 	"tags": ["Handwerk", "Bau", "Mängel", "Abnahme", "Baustelle"],
 	"vibe_app": {
 		"mode": "vibe",
@@ -38,6 +38,47 @@
 		"brand_profile_id": "",
 		"knowledge_slots": []
 	},
+	"forms": [
+		{
+			"key": "mangel-melden",
+			"name": "Mangel melden",
+			"retention_days": 365,
+			"definition": {
+				"intro": "Melden Sie hier einen Mangel auf der Baustelle. Bitte für jeden Mangel ein eigenes Formular ausfüllen.",
+				"submit_label": "Mangel melden",
+				"thank_you": "Danke, Ihre Meldung ist angekommen. Wir prüfen sie und tragen den Mangel ein.",
+				"fields": [
+					{ "key": "baustelle", "kind": "text", "label": "Um welche Baustelle geht es?", "help": "Zum Beispiel der Name des Bauvorhabens oder die Adresse.", "required": true, "max_length": 160 },
+					{ "key": "mangel", "kind": "text", "label": "Was ist der Mangel?", "help": "Kurz in einem Satz, zum Beispiel: Sockelleiste steht ab.", "required": true, "max_length": 200 },
+					{ "key": "ort", "kind": "text", "label": "Wo genau ist der Mangel?", "help": "Raum und Stelle, zum Beispiel: Flur, links neben der Tür.", "required": true, "max_length": 160 },
+					{ "key": "gewerk", "kind": "choice", "label": "Worum geht es?", "help": "Wenn Sie unsicher sind, lassen Sie es offen.", "required": false, "options": ["Maler", "Boden", "Elektro", "Sanitär", "Trockenbau", "Fenster und Türen", "Fliesen", "Sonstiges"] },
+					{ "key": "beschreibung", "kind": "long_text", "label": "Möchten Sie noch etwas dazu sagen?", "required": false, "max_length": 2000 },
+					{ "key": "name", "kind": "text", "label": "Ihr Name", "help": "Nur nötig, wenn wir nachfragen dürfen.", "required": false, "max_length": 120 },
+					{ "key": "telefon", "kind": "phone", "label": "Ihre Telefonnummer für Rückfragen", "required": false }
+				]
+			},
+			"hand_over": {
+				"operation": "insert_defect",
+				"params": {
+					"id": { "answer_id": true },
+					"site_id": { "choose": { "operation": "list_sites", "value": "id", "label": "name" } },
+					"title": { "field": "mangel" },
+					"location": { "field": "ort" },
+					"trade": { "field": "gewerk" },
+					"note": { "field": "beschreibung" },
+					"responsible": { "ask": true }
+				},
+				"labels": {
+					"site_id": "Baustelle",
+					"title": "Mangel",
+					"location": "Ort",
+					"trade": "Gewerk",
+					"note": "Notiz",
+					"responsible": "Verantwortlich (Firma oder Person)"
+				}
+			}
+		}
+	],
 	"migrations": [
 		{
 			"id": "001_maengel_schema",

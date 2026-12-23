@@ -412,6 +412,52 @@ test('index refuses vibe apps that are unknown, malformed or not portable', (t) 
 	}
 });
 
+const operations = {
+	list_sites: { access: 'readers', sql: 'SELECT id, name FROM sites', params: {} },
+	insert_defect: {
+		access: 'writers',
+		sql: 'INSERT INTO defects (id, title) VALUES (:id, :title)',
+		params: {
+			id: { type: 'string', required: true },
+			title: { type: 'string', required: true },
+			note: { type: 'string', default: '' }
+		}
+	}
+};
+const form = {
+	key: 'report',
+	name: 'Report',
+	definition: { fields: [{ key: 'what', kind: 'text', label: 'What?', required: true }] },
+	hand_over: {
+		operation: 'insert_defect',
+		params: { id: { answer_id: true }, title: { field: 'what' } }
+	}
+};
+
+test('index accepts an app that brings a form', (t) => {
+	const root = vibeApp(t, { requires: ['forms'], forms: [form] }, { operations });
+	assert.equal(generateIndex(root).apps[0].id, 'board');
+});
+
+test('index refuses forms an installation could not use', (t) => {
+	const handOver = (params) => ({ ...form, hand_over: { operation: 'insert_defect', params } });
+	const id = { answer_id: true };
+	for (const [message, change] of [
+		[/must list "forms"/, { forms: [form] }],
+		[/1 to 10 forms/, { requires: ['forms'], forms: [] }],
+		[/listed twice/, { requires: ['forms'], forms: [form, form] }],
+		[/unknown field "audience"/, { requires: ['forms'], forms: [{ ...form, audience: 'website' }] }],
+		[/at least one question/, { requires: ['forms'], forms: [{ ...form, definition: {} }] }],
+		[/has no param/, { requires: ['forms'], forms: [handOver({ id, title: { field: 'what' }, x: id })] }],
+		[/unknown question/, { requires: ['forms'], forms: [handOver({ id, title: { field: 'gone' } })] }],
+		[/has no source/, { requires: ['forms'], forms: [handOver({ id })] }],
+		[/exactly one source/, { requires: ['forms'], forms: [handOver({ id, title: {} })] }]
+	]) {
+		const root = vibeApp(t, change, { operations });
+		assert.throws(() => generateIndex(root), message);
+	}
+});
+
 test('a collection may list a vibe app', (t) => {
 	const root = vibeApp(t);
 	write(

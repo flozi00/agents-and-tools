@@ -680,8 +680,8 @@
     {
       "id": "handwerk-maengel-board",
       "name": "Mängel-Board",
-      "description": "Zuständig für Mängel je Baustelle: Gewerk, Ort, verantwortliche Person, Frist, Status, Verlauf und Abnahmevermerk, auch auf dem Telefon. Nutzen für Bauleitung und Handwerksbetriebe bei Begehung und Nacharbeit. Nicht für Fotos, rechtliche Fristberechnung oder die Abnahmeerklärung selbst.",
-      "version": "1.1.0",
+      "description": "Zuständig für Mängel je Baustelle: Gewerk, Ort, verantwortliche Person, Frist, Status, Verlauf und Abnahmevermerk, auch auf dem Telefon. Mit Formular, über das andere Mängel melden. Nutzen für Bauleitung und Handwerksbetriebe bei Begehung und Nacharbeit. Nicht für Fotos, rechtliche Fristberechnung oder die Abnahmeerklärung selbst.",
+      "version": "1.2.0",
       "category": "Construction",
       "format": "vibe-app-v1"
     },

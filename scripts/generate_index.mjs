@@ -115,6 +115,57 @@ function vibeFilePath(path) {
 	if (path.split('/').some((part) => part === '' || part === '.' || part === '..')) return false;
 	return VIBE_FILE_EXTENSIONS.some((extension) => path.endsWith(extension));
 }
+// Forms an app brings along. The structure is checked here; the server checks every question and
+// the "Add to the app" setup in full before it installs anything.
+export const FORM_KEYS = ['key', 'name', 'definition', 'retention_days', 'hand_over'];
+export const FORM_KEY = /^[a-z][a-z0-9-]{0,39}$/;
+export const MAX_APP_FORMS = 10;
+function readForms(template, label) {
+	if (!Object.hasOwn(template, 'forms')) return;
+	const forms = template.forms;
+	if (!Array.isArray(forms) || forms.length === 0 || forms.length > MAX_APP_FORMS)
+		throw new Error(`${label}: "forms" must list 1 to ${MAX_APP_FORMS} forms`);
+	// Without this an older server would install the app and silently drop its forms.
+	if (!Array.isArray(template.requires) || !template.requires.includes('forms'))
+		throw new Error(`${label}: an app with forms must list "forms" in "requires"`);
+	const keys = new Set();
+	for (const form of forms) {
+		if (!object(form) || typeof form.key !== 'string' || !FORM_KEY.test(form.key))
+			throw new Error(`${label}: every form needs a key matching ${FORM_KEY}`);
+		const where = `${label}: form "${form.key}"`;
+		if (keys.has(form.key)) throw new Error(`${where} is listed twice`);
+		keys.add(form.key);
+		for (const key of Object.keys(form))
+			if (!FORM_KEYS.includes(key)) throw new Error(`${where}: unknown field "${key}"`);
+		vibeText(form, 'name', where);
+		const fields = object(form.definition) ? form.definition.fields : undefined;
+		if (!Array.isArray(fields) || fields.length === 0)
+			throw new Error(`${where}: "definition" needs at least one question in "fields"`);
+		const setup = form.hand_over;
+		if (setup === undefined || setup === null) continue;
+		const operations = object(template.vibe_app.operations) ? template.vibe_app.operations : {};
+		if (!object(setup) || !object(setup.params) || !Object.hasOwn(operations, setup.operation))
+			throw new Error(`${where}: "hand_over" must name an operation of this app and its params`);
+		const known = operations[setup.operation].params ?? {};
+		const questions = new Set(fields.map((field) => field?.key));
+		for (const [param, source] of Object.entries(setup.params)) {
+			if (!Object.hasOwn(known, param))
+				throw new Error(`${where}: "${setup.operation}" has no param "${param}"`);
+			if (!object(source) || Object.keys(source).length !== 1)
+				throw new Error(`${where}: param "${param}" needs exactly one source`);
+			if (Object.hasOwn(source, 'field') && !questions.has(source.field))
+				throw new Error(`${where}: param "${param}" names an unknown question "${source.field}"`);
+			if (Object.hasOwn(source, 'choose') && !Object.hasOwn(operations, source.choose?.operation))
+				throw new Error(`${where}: param "${param}" chooses from an unknown operation`);
+		}
+		for (const param of Object.keys(setup.labels ?? {}))
+			if (!Object.hasOwn(known, param))
+				throw new Error(`${where}: "labels" names an unknown param "${param}"`);
+		for (const [param, spec] of Object.entries(known))
+			if (spec?.required === true && !Object.hasOwn(setup.params, param))
+				throw new Error(`${where}: required param "${param}" has no source`);
+	}
+}
 function readVibeApp(template, id) {
 	const label = `apps/${id}`;
 	for (const key of ['name', 'version', 'description', 'category']) vibeText(template, key, label);
@@ -162,6 +213,7 @@ function readVibeApp(template, id) {
 		if (slot.knowledge_base_id !== undefined && slot.knowledge_base_id !== null)
 			throw new Error(`${label}: knowledge slot "${slot.key}" must not be bound to a knowledge base`);
 	}
+	readForms(template, label);
 	return {
 		id,
 		name: template.name,
